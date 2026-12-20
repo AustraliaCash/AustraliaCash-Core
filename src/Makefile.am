@@ -822,23 +822,23 @@ aus_node_LDFLAGS = $(bitcoin_bin_ldflags)
 aus_node_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd) $(LIBBITCOIN_IPC) $(LIBMULTIPROCESS_LIBS)
 
 # australiacash-cli binary #
-aus_cli_SOURCES = bitcoin-cli.cpp
-aus_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
-aus_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-aus_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+australiacash_cli_SOURCES = bitcoin-cli.cpp
+australiacash_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
+australiacash_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+australiacash_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-aus_cli_SOURCES += australiacash-cli-res.rc
+australiacash_cli_SOURCES += australiacash-cli-res.rc
 endif
 
-aus_cli_LDADD = \
+australiacash_cli_LDADD = \
   $(LIBBITCOIN_CLI) \
   $(LIBUNIVALUE) \
   $(LIBBITCOIN_COMMON) \
   $(LIBBITCOIN_UTIL) \
   $(LIBBITCOIN_CRYPTO)
 
-aus_cli_LDADD += $(EVENT_LIBS)
+australiacash_cli_LDADD += $(EVENT_LIBS)
 #
 
 # australiacash-tx binary #
