@@ -316,40 +316,40 @@ $(QT_MOC): $(QT_FORMS_H)
 $(qt_libbitcoinqt_a_OBJECTS) $(qt_australiacash_qt_OBJECTS) $(bitcoin_gui_OBJECTS) : | $(QT_MOC)
 
 # australiacash-qt and bit-gui binaries #
-aus_qt_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BITCOIN_QT_INCLUDES) \
+australiacash_qt_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BITCOIN_QT_INCLUDES) \
   $(QT_INCLUDES) $(QR_CFLAGS)
-aus_qt_cxxflags = $(AM_CXXFLAGS) $(QT_PIE_FLAGS)
+australiacash_qt_cxxflags = $(AM_CXXFLAGS) $(QT_PIE_FLAGS)
 
-aus_qt_sources = qt/main.cpp
+australiacash_qt_sources = qt/main.cpp
 if TARGET_WINDOWS
-  aus_qt_sources += $(BITCOIN_QT_RC)
+  australiacash_qt_sources += $(BITCOIN_QT_RC)
 endif
-aus_qt_ldadd = qt/libbitcoinqt.a $(LIBBITCOIN_NODE)
+australiacash_qt_ldadd = qt/libbitcoinqt.a $(LIBBITCOIN_NODE)
 if ENABLE_WALLET
-aus_qt_ldadd += $(LIBBITCOIN_UTIL) $(LIBBITCOIN_WALLET)
+australiacash_qt_ldadd += $(LIBBITCOIN_UTIL) $(LIBBITCOIN_WALLET)
 endif
 if ENABLE_ZMQ
-aus_qt_ldadd += $(LIBBITCOIN_ZMQ) $(ZMQ_LIBS)
+australiacash_qt_ldadd += $(LIBBITCOIN_ZMQ) $(ZMQ_LIBS)
 endif
-aus_qt_ldadd += $(LIBBITCOIN_CLI) $(LIBBITCOIN_COMMON) $(LIBBITCOIN_UTIL) $(LIBBITCOIN_CONSENSUS) $(LIBBITCOIN_CRYPTO) $(LIBUNIVALUE) $(LIBLEVELDB) $(LIBMEMENV) \
+australiacash_qt_ldadd += $(LIBBITCOIN_CLI) $(LIBBITCOIN_COMMON) $(LIBBITCOIN_UTIL) $(LIBBITCOIN_CONSENSUS) $(LIBBITCOIN_CRYPTO) $(LIBUNIVALUE) $(LIBLEVELDB) $(LIBMEMENV) \
   $(QT_LIBS) $(QT_DBUS_LIBS) $(QR_LIBS) $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(LIBSECP256K1) \
   $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(SQLITE_LIBS)
-aus_qt_ldflags = $(RELDFLAGS) $(AM_LDFLAGS) $(QT_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
-aus_qt_libtoolflags = $(AM_LIBTOOLFLAGS) --tag CXX
+australiacash_qt_ldflags = $(RELDFLAGS) $(AM_LDFLAGS) $(QT_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+australiacash_qt_libtoolflags = $(AM_LIBTOOLFLAGS) --tag CXX
 
-qt_aus_qt_CPPFLAGS = $(aus_qt_cppflags)
-qt_aus_qt_CXXFLAGS = $(aus_qt_cxxflags)
-qt_aus_qt_SOURCES = $(aus_qt_sources) init/bitcoin-qt.cpp
-qt_aus_qt_LDADD = $(aus_qt_ldadd)
-qt_aus_qt_LDFLAGS = $(aus_qt_ldflags)
-qt_aus_qt_LIBTOOLFLAGS = $(aus_qt_libtoolflags)
+qt_australiacash_qt_CPPFLAGS = $(australiacash_qt_cppflags)
+qt_australiacash_qt_CXXFLAGS = $(australiacash_qt_cxxflags)
+qt_australiacash_qt_SOURCES = $(australiacash_qt_sources) init/bitcoin-qt.cpp
+qt_australiacash_qt_LDADD = $(australiacash_qt_ldadd)
+qt_australiacash_qt_LDFLAGS = $(australiacash_qt_ldflags)
+qt_australiacash_qt_LIBTOOLFLAGS = $(australiacash_qt_libtoolflags)
 
-aus_gui_CPPFLAGS = $(aus_qt_cppflags)
-aus_gui_CXXFLAGS = $(aus_qt_cxxflags)
-aus_gui_SOURCES = $(aus_qt_sources) init/bitcoin-gui.cpp
-aus_gui_LDADD = $(aus_qt_ldadd) $(LIBBITCOIN_IPC) $(LIBBITCOIN_UTIL) $(LIBMULTIPROCESS_LIBS)
-aus_gui_LDFLAGS = $(aus_qt_ldflags)
-aus_gui_LIBTOOLFLAGS = $(aus_qt_libtoolflags)
+australiacash_gui_CPPFLAGS = $(australiacash_qt_cppflags)
+australiacash_gui_CXXFLAGS = $(australiacash_qt_cxxflags)
+australiacash_gui_SOURCES = $(australiacash_qt_sources) init/bitcoin-gui.cpp
+australiacash_gui_LDADD = $(australiacash_qt_ldadd) $(LIBBITCOIN_IPC) $(LIBBITCOIN_UTIL) $(LIBMULTIPROCESS_LIBS)
+australiacash_gui_LDFLAGS = $(australiacash_qt_ldflags)
+australiacash_gui_LIBTOOLFLAGS = $(australiacash_qt_libtoolflags)
 
 #locale/foo.ts -> locale/foo.qm
 QT_QM=$(QT_TS:.ts=.qm)
@@ -387,17 +387,17 @@ CLEAN_QT = $(nodist_qt_libbitcoinqt_a_SOURCES) $(QT_QM) $(QT_FORMS_H) qt/*.gcda 
 
 CLEANFILES += $(CLEAN_QT)
 
-aus_qt_clean: FORCE
-	rm -f $(CLEAN_QT) $(qt_libbitcoinqt_a_OBJECTS) $(qt_aus_qt_OBJECTS) qt/australiacash-qt$(EXEEXT) $(LIBBITCOINQT)
+australiacash_qt_clean: FORCE
+	rm -f $(CLEAN_QT) $(qt_libbitcoinqt_a_OBJECTS) $(qt_australiacash_qt_OBJECTS) qt/australiacash-qt$(EXEEXT) $(LIBBITCOINQT)
 
-aus_qt : qt/australiacash-qt$(EXEEXT)
+australiacash_qt : qt/australiacash-qt$(EXEEXT)
 
 APK_LIB_DIR = qt/android/libs/$(ANDROID_ARCH)
 QT_BASE_VERSION = $(lastword $(shell $(MOC) --version))
 QT_BASE_PATH = $(shell find ../depends/sources/ -maxdepth 1 -type f -regex ".*qtbase.*$(QT_BASE_VERSION)\.tar.xz")
 QT_BASE_TLD = $(shell tar tf $(QT_BASE_PATH) --exclude='*/*')
 
-aus_qt_apk: FORCE
+australiacash_qt_apk: FORCE
 	mkdir -p $(APK_LIB_DIR)
 	cp $(dir $(lastword $(CC)))../sysroot/usr/lib/$(host_alias)/libc++_shared.so $(APK_LIB_DIR)
 	tar xf $(QT_BASE_PATH) -C qt/android/src/ $(QT_BASE_TLD)src/android/jar/src --strip-components=5

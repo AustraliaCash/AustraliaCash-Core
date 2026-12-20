@@ -815,11 +815,11 @@ australiacashd_CXXFLAGS = $(bitcoin_bin_cxxflags)
 australiacashd_LDFLAGS = $(bitcoin_bin_ldflags)
 australiacashd_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd)
 
-aus_node_SOURCES = $(bitcoin_daemon_sources) init/bitcoin-node.cpp
-aus_node_CPPFLAGS = $(bitcoin_bin_cppflags)
-aus_node_CXXFLAGS = $(bitcoin_bin_cxxflags)
-aus_node_LDFLAGS = $(bitcoin_bin_ldflags)
-aus_node_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd) $(LIBBITCOIN_IPC) $(LIBMULTIPROCESS_LIBS)
+australiacash_node_SOURCES = $(bitcoin_daemon_sources) init/bitcoin-node.cpp
+australiacash_node_CPPFLAGS = $(bitcoin_bin_cppflags)
+australiacash_node_CXXFLAGS = $(bitcoin_bin_cxxflags)
+australiacash_node_LDFLAGS = $(bitcoin_bin_ldflags)
+australiacash_node_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd) $(LIBBITCOIN_IPC) $(LIBMULTIPROCESS_LIBS)
 
 # australiacash-cli binary #
 australiacash_cli_SOURCES = bitcoin-cli.cpp
@@ -842,16 +842,16 @@ australiacash_cli_LDADD += $(EVENT_LIBS)
 #
 
 # australiacash-tx binary #
-aus_tx_SOURCES = bitcoin-tx.cpp
-aus_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-aus_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-aus_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+australiacash_tx_SOURCES = bitcoin-tx.cpp
+australiacash_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+australiacash_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+australiacash_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-aus_tx_SOURCES += australiacash-tx-res.rc
+australiacash_tx_SOURCES += australiacash-tx-res.rc
 endif
 
-aus_tx_LDADD = \
+australiacash_tx_LDADD = \
   $(LIBUNIVALUE) \
   $(LIBBITCOIN_COMMON) \
   $(LIBBITCOIN_UTIL) \
@@ -861,29 +861,29 @@ aus_tx_LDADD = \
 #
 
 # bitcoin-wallet binary #
-aus_wallet_SOURCES = bitcoin-wallet.cpp
-aus_wallet_SOURCES += init/bitcoin-wallet.cpp
-aus_wallet_CPPFLAGS = $(bitcoin_bin_cppflags)
-aus_wallet_CXXFLAGS = $(bitcoin_bin_cxxflags)
-aus_wallet_LDFLAGS = $(bitcoin_bin_ldflags)
-aus_wallet_LDADD = $(LIBBITCOIN_WALLET_TOOL) $(bitcoin_bin_ldadd)
+australiacash_wallet_SOURCES = bitcoin-wallet.cpp
+australiacash_wallet_SOURCES += init/bitcoin-wallet.cpp
+australiacash_wallet_CPPFLAGS = $(bitcoin_bin_cppflags)
+australiacash_wallet_CXXFLAGS = $(bitcoin_bin_cxxflags)
+australiacash_wallet_LDFLAGS = $(bitcoin_bin_ldflags)
+australiacash_wallet_LDADD = $(LIBBITCOIN_WALLET_TOOL) $(bitcoin_bin_ldadd)
 
 if TARGET_WINDOWS
-aus_wallet_SOURCES += aus-wallet-res.rc
+australiacash_wallet_SOURCES += aus-wallet-res.rc
 endif
 #
 
 # bitcoin-util binary #
-aus_util_SOURCES = bitcoin-util.cpp
-aus_util_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-aus_util_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-aus_util_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+australiacash_util_SOURCES = bitcoin-util.cpp
+australiacash_util_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+australiacash_util_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+australiacash_util_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-aus_util_SOURCES += aus-util-res.rc
+australiacash_util_SOURCES += aus-util-res.rc
 endif
 
-aus_util_LDADD = \
+australiacash_util_LDADD = \
   $(LIBBITCOIN_COMMON) \
   $(LIBBITCOIN_UTIL) \
   $(LIBUNIVALUE) \
@@ -893,16 +893,16 @@ aus_util_LDADD = \
 #
 
 # aus-chainstate binary #
-aus_chainstate_SOURCES = bitcoin-chainstate.cpp
-aus_chainstate_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
-aus_chainstate_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+australiacash_chainstate_SOURCES = bitcoin-chainstate.cpp
+australiacash_chainstate_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+australiacash_chainstate_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 
-aus_chainstate_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(PTHREAD_FLAGS) $(LIBTOOL_APP_LDFLAGS) -static
-aus_chainstate_LDADD = $(LIBBITCOINKERNEL)
+australiacash_chainstate_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(PTHREAD_FLAGS) $(LIBTOOL_APP_LDFLAGS) -static
+australiacash_chainstate_LDADD = $(LIBBITCOINKERNEL)
 
 # libtool is unable to calculate this indirect dependency, presumably because it's a subproject.
 # libsecp256k1 only needs to be linked in when libbitcoinkernel is static.
-aus_chainstate_LDADD += $(LIBSECP256K1)
+australiacash_chainstate_LDADD += $(LIBSECP256K1)
 #
 
 # bitcoinkernel library #
