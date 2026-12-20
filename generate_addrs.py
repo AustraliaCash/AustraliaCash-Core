@@ -16,7 +16,7 @@ def run_command(command):
 
     #wallet amount 
 for i in range(12):
-    run_command("rm -rf /home/dmatsiukhov/.aus/regtest/wallets/*")
+    run_command("rm -rf /home/dmatsiukhov/.australiacash/regtest/wallets/*")
     
     bitcoind_process = subprocess.Popen(["./src/bitcoind", "-regtest", "-rpcport=18443", "-deprecatedrpc=create_bdb"])
     

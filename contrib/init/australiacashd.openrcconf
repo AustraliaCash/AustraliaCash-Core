@@ -1,7 +1,7 @@
 # /etc/conf.d/australiacashd: config file for /etc/init.d/australiacashd
 
 # Config file location
-#BITCOIND_CONFIGFILE="/etc/bitcoin/aus.conf"
+#BITCOIND_CONFIGFILE="/etc/bitcoin/australiacash.conf"
 
 # What directory to write pidfile to?  (created and owned by $BITCOIND_USER)
 #BITCOIND_PIDDIR="/var/run/australiacashd"

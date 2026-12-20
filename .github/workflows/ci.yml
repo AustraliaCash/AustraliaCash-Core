@@ -16,6 +16,7 @@ on:
     branches:
       - main
       - dev
+      - dev2
 
 jobs:
   semgrep-ci:

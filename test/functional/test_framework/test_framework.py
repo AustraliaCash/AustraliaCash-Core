@@ -497,7 +497,7 @@ class AustraliaCashTestFramework(metaclass=AustraliaCashTestMetaClass):
         if versions is None:
             versions = [None] * num_nodes
         if binary is None:
-            binary = [get_bin_from_version(v, 'australiacashd', self.options.australiacashd) for v in versions]
+            binary = [get_bin_from_version(v, 'australiacashd', self.options.australiacashtraliacashd) for v in versions]
         if binary_cli is None:
             binary_cli = [get_bin_from_version(v, 'bitcoin-cli', self.options.bitcoincli) for v in versions]
         assert_equal(len(extra_confs), num_nodes)
@@ -803,7 +803,7 @@ class AustraliaCashTestFramework(metaclass=AustraliaCashTestMetaClass):
                     rpchost=None,
                     timewait=self.rpc_timeout,
                     timeout_factor=self.options.timeout_factor,
-                    australiacashd=self.options.australiacashd,
+                    australiacashd=self.options.australiacashtraliacashd,
                     bitcoin_cli=self.options.bitcoincli,
                     coverage_dir=None,
                     cwd=self.options.tmpdir,
@@ -851,7 +851,7 @@ class AustraliaCashTestFramework(metaclass=AustraliaCashTestMetaClass):
             self.log.debug("Copy cache directory {} to node {}".format(cache_node_dir, i))
             to_dir = get_datadir_path(self.options.tmpdir, i)
             shutil.copytree(cache_node_dir, to_dir)
-            initialize_datadir(self.options.tmpdir, i, self.chain, self.disable_autoconnect)  # Overwrite port/rpcport in aus.conf
+            initialize_datadir(self.options.tmpdir, i, self.chain, self.disable_autoconnect)  # Overwrite port/rpcport in australiacash.conf
 
     def _initialize_chain_clean(self):
         """Initialize empty blockchain for use by the test.
