@@ -102,14 +102,14 @@ static int AppInitRawTx(int argc, char* argv[])
 
     if (argc < 2 || HelpRequested(gArgs) || gArgs.IsArgSet("-version")) {
         // First part of help message is specific to this utility
-        std::string strUsage = PACKAGE_NAME " aus-tx utility version " + FormatFullVersion() + "\n";
+        std::string strUsage = PACKAGE_NAME " australiacash-tx utility version " + FormatFullVersion() + "\n";
 
         if (gArgs.IsArgSet("-version")) {
             strUsage += FormatParagraph(LicenseInfo());
         } else {
             strUsage += "\n"
-                "Usage:  aus-tx [options] <hex-tx> [commands]  Update hex-encoded aus transaction\n"
-                "or:     aus-tx [options] -create [commands]   Create hex-encoded aus transaction\n"
+                "Usage:  australiacash-tx [options] <hex-tx> [commands]  Update hex-encoded aus transaction\n"
+                "or:     australiacash-tx [options] -create [commands]   Create hex-encoded aus transaction\n"
                 "\n";
             strUsage += gArgs.GetHelpMessage();
         }

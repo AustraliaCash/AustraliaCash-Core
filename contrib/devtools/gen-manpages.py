@@ -8,12 +8,12 @@ import sys
 import tempfile
 
 BINARIES = [
-'src/ausd',
-'src/aus-cli',
-'src/aus-tx',
+'src/australiacashd',
+'src/australiacash-cli',
+'src/australiacash-tx',
 'src/aus-wallet',
 'src/aus-util',
-'src/qt/aus-qt',
+'src/qt/australiacash-qt',
 ]
 
 # Paths to external utilities.

@@ -24,7 +24,7 @@ their feature or bug fix is ready.
 
 To start your journey with AustraliaCash Core, see the [installation guide](INSTALL.md) and the [getting started](doc/getting-started.md) tutorial.
 
-The JSON-RPC API provided by AustraliaCash Core is self-documenting and can be browsed with `aus-cli help`, while detailed information for each command can be viewed with `aus-cli help <command>`. Alternatively, see the [Bitcoin Core documentation](https://developer.bitcoin.org/reference/rpc/) - which implement a similar protocol - to get a browsable version.
+The JSON-RPC API provided by AustraliaCash Core is self-documenting and can be browsed with `australiacash-cli help`, while detailed information for each command can be viewed with `australiacash-cli help <command>`. Alternatively, see the [Bitcoin Core documentation](https://developer.bitcoin.org/reference/rpc/) - which implement a similar protocol - to get a browsable version.
 
 ## Frequently Asked Questions
 

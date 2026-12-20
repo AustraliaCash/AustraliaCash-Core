@@ -2,8 +2,8 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-bin_PROGRAMS += qt/test/test_aus-qt
-TESTS += qt/test/test_aus-qt
+bin_PROGRAMS += qt/test/test_australiacash-qt
+TESTS += qt/test/test_australiacash-qt
 
 TEST_QT_MOC_CPP = \
   qt/test/moc_apptests.cpp \
@@ -65,9 +65,9 @@ CLEAN_BITCOIN_QT_TEST = $(TEST_QT_MOC_CPP) qt/test/*.gcda qt/test/*.gcno
 
 CLEANFILES += $(CLEAN_BITCOIN_QT_TEST)
 
-test_aus_qt : qt/test/test_aus-qt$(EXEEXT)
+test_aus_qt : qt/test/test_australiacash-qt$(EXEEXT)
 
-test_aus_qt_check : qt/test/test_aus-qt$(EXEEXT) FORCE
+test_aus_qt_check : qt/test/test_australiacash-qt$(EXEEXT) FORCE
 	$(MAKE) check-TESTS TESTS=$^
 
 test_aus_qt_clean: FORCE

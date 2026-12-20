@@ -234,7 +234,7 @@ def from_binary(cls, stream):
     return obj
 
 
-# Objects that map to ausd objects, which can be serialized/deserialized
+# Objects that map to australiacashd objects, which can be serialized/deserialized
 
 
 class CAddress:
@@ -588,7 +588,7 @@ class CTransaction:
         if len(self.vin) == 0:
             flags = struct.unpack("<B", f.read(1))[0]
             # Not sure why flags can't be zero, but this
-            # matches the implementation in ausd
+            # matches the implementation in australiacashd
             if (flags != 0):
                 self.vin = deser_vector(f, CTxIn)
                 self.vout = deser_vector(f, CTxOut)
@@ -1138,7 +1138,7 @@ class msg_version:
         self.nStartingHeight = struct.unpack("<i", f.read(4))[0]
 
         # Relay field is optional for version 70001 onwards
-        # But, unconditionally check it to match behaviour in ausd
+        # But, unconditionally check it to match behaviour in australiacashd
         try:
             self.relay = struct.unpack("<b", f.read(1))[0]
         except struct.error:
@@ -1519,7 +1519,7 @@ class msg_headers:
         self.headers = headers if headers is not None else []
 
     def deserialize(self, f):
-        # comment in ausd indicates these should be deserialized as blocks
+        # comment in australiacashd indicates these should be deserialized as blocks
         blocks = deser_vector(f, CBlock)
         for x in blocks:
             self.headers.append(CBlockHeader(x))

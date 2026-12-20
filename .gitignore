@@ -5,17 +5,17 @@
 
 src/bench/bench_aus
 src/aus
-src/ausd
-src/aus-cli
+src/australiacashd
+src/australiacash-cli
 src/aus-gui
 src/aus-node
-src/aus-tx
+src/australiacash-tx
 src/aus-util
 src/aus-chainstate
 src/aus-wallet
 src/test/fuzz/fuzz
 src/test/test_aus
-src/qt/test/test_aus-qt
+src/qt/test/test_australiacash-qt
 
 # autoreconf
 Makefile.in
@@ -52,11 +52,11 @@ src/qt/forms/ui_*.h
 
 src/qt/test/moc*.cpp
 
-src/qt/aus-qt.config
-src/qt/aus-qt.creator
-src/qt/aus-qt.creator.user
-src/qt/aus-qt.files
-src/qt/aus-qt.includes
+src/qt/australiacash-qt.config
+src/qt/australiacash-qt.creator
+src/qt/australiacash-qt.creator.user
+src/qt/australiacash-qt.files
+src/qt/australiacash-qt.includes
 
 .deps
 .dirstamp
@@ -94,7 +94,7 @@ src/qt/aus-qt.includes
 *.qm
 Makefile
 !depends/Makefile
-src/qt/aus-qt
+src/qt/australiacash-qt
 Aus-Qt.app
 
 # Qt Creator
@@ -102,7 +102,7 @@ Makefile.am.user
 
 # Unit-tests
 Makefile.test
-aus-qt_test
+australiacash-qt_test
 
 # Resources cpp
 qrc_*.cpp

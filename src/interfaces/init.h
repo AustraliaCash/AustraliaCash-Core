@@ -23,7 +23,7 @@ class Ipc;
 //! and get access to other interfaces (Node, Chain, Wallet, etc).
 //!
 //! There is a different Init interface implementation for each process
-//! (aus-gui, aus-node, aus-wallet, ausd, aus-qt) and each
+//! (aus-gui, aus-node, aus-wallet, australiacashd, australiacash-qt) and each
 //! implementation can implement the make methods for interfaces it supports.
 //! The default make methods all return null.
 class Init

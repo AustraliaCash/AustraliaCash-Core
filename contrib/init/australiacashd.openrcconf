@@ -1,31 +1,31 @@
-# /etc/conf.d/ausd: config file for /etc/init.d/ausd
+# /etc/conf.d/australiacashd: config file for /etc/init.d/australiacashd
 
 # Config file location
 #BITCOIND_CONFIGFILE="/etc/bitcoin/aus.conf"
 
 # What directory to write pidfile to?  (created and owned by $BITCOIND_USER)
-#BITCOIND_PIDDIR="/var/run/ausd"
+#BITCOIND_PIDDIR="/var/run/australiacashd"
 
 # What filename to give the pidfile
-#BITCOIND_PIDFILE="${BITCOIND_PIDDIR}/ausd.pid"
+#BITCOIND_PIDFILE="${BITCOIND_PIDDIR}/australiacashd.pid"
 
-# Where to write ausd data (be mindful that the blockchain is large)
-#BITCOIND_DATADIR="/var/lib/ausd"
+# Where to write australiacashd data (be mindful that the blockchain is large)
+#BITCOIND_DATADIR="/var/lib/australiacashd"
 
-# User and group to own ausd process
+# User and group to own australiacashd process
 #BITCOIND_USER="aus"
 #BITCOIND_GROUP="aus"
 
-# Path to ausd executable
-#BITCOIND_BIN="/usr/bin/ausd"
+# Path to australiacashd executable
+#BITCOIND_BIN="/usr/bin/australiacashd"
 
-# Nice value to run ausd under
+# Nice value to run australiacashd under
 #BITCOIND_NICE=0
 
 # Additional options (avoid -conf and -datadir, use flags above)
 #BITCOIND_OPTS=""
 
-# The timeout in seconds OpenRC will wait for ausd to terminate
+# The timeout in seconds OpenRC will wait for australiacashd to terminate
 # after a SIGTERM has been raised.
 # Note that this will be mapped as argument to start-stop-daemon's
 # '--retry' option, which means you can specify a retry schedule

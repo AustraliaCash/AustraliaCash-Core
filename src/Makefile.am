@@ -85,7 +85,7 @@ EXTRA_LIBRARIES += \
   $(LIBBITCOIN_ZMQ)
 
 if BUILD_BITCOIND
-  bin_PROGRAMS += ausd
+  bin_PROGRAMS += australiacashd
 endif
 
 if BUILD_BITCOIN_NODE
@@ -93,11 +93,11 @@ if BUILD_BITCOIN_NODE
 endif
 
 if BUILD_BITCOIN_CLI
-  bin_PROGRAMS += aus-cli
+  bin_PROGRAMS += australiacash-cli
 endif
 
 if BUILD_BITCOIN_TX
-  bin_PROGRAMS += aus-tx
+  bin_PROGRAMS += australiacash-tx
 endif
 
 if ENABLE_WALLET
@@ -784,14 +784,14 @@ libbitcoin_cli_a_SOURCES = \
 nodist_libbitcoin_util_a_SOURCES = $(srcdir)/obj/build.h
 #
 
-# ausd & aus-node binaries #
+# australiacashd & aus-node binaries #
 bitcoin_daemon_sources = bitcoind.cpp
 bitcoin_bin_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 bitcoin_bin_cxxflags = $(AM_CXXFLAGS) $(PIE_FLAGS)
 bitcoin_bin_ldflags = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-bitcoin_daemon_sources += ausd-res.rc
+bitcoin_daemon_sources += australiacashd-res.rc
 endif
 
 bitcoin_bin_ldadd = \
@@ -809,11 +809,11 @@ bitcoin_bin_ldadd = \
 
 bitcoin_bin_ldadd += $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS) $(SQLITE_LIBS)
 
-ausd_SOURCES = $(bitcoin_daemon_sources) init/bitcoind.cpp
-ausd_CPPFLAGS = $(bitcoin_bin_cppflags)
-ausd_CXXFLAGS = $(bitcoin_bin_cxxflags)
-ausd_LDFLAGS = $(bitcoin_bin_ldflags)
-ausd_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd)
+australiacashd_SOURCES = $(bitcoin_daemon_sources) init/bitcoind.cpp
+australiacashd_CPPFLAGS = $(bitcoin_bin_cppflags)
+australiacashd_CXXFLAGS = $(bitcoin_bin_cxxflags)
+australiacashd_LDFLAGS = $(bitcoin_bin_ldflags)
+australiacashd_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd)
 
 aus_node_SOURCES = $(bitcoin_daemon_sources) init/bitcoin-node.cpp
 aus_node_CPPFLAGS = $(bitcoin_bin_cppflags)
@@ -821,14 +821,14 @@ aus_node_CXXFLAGS = $(bitcoin_bin_cxxflags)
 aus_node_LDFLAGS = $(bitcoin_bin_ldflags)
 aus_node_LDADD = $(LIBBITCOIN_NODE) $(bitcoin_bin_ldadd) $(LIBBITCOIN_IPC) $(LIBMULTIPROCESS_LIBS)
 
-# aus-cli binary #
+# australiacash-cli binary #
 aus_cli_SOURCES = bitcoin-cli.cpp
 aus_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
 aus_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 aus_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-aus_cli_SOURCES += aus-cli-res.rc
+aus_cli_SOURCES += australiacash-cli-res.rc
 endif
 
 aus_cli_LDADD = \
@@ -841,14 +841,14 @@ aus_cli_LDADD = \
 aus_cli_LDADD += $(EVENT_LIBS)
 #
 
-# aus-tx binary #
+# australiacash-tx binary #
 aus_tx_SOURCES = bitcoin-tx.cpp
 aus_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 aus_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 aus_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-aus_tx_SOURCES += aus-tx-res.rc
+aus_tx_SOURCES += australiacash-tx-res.rc
 endif
 
 aus_tx_LDADD = \
