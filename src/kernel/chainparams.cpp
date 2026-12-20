@@ -189,7 +189,7 @@ public:
         bech32_hrp = "aus";
 
         vSeeds.emplace_back("australiacash.org");
-        vSeeds.emplace_back("recovery.australiacashtraliacash.org");
+        vSeeds.emplace_back("recovery.australiacash.org");
         vSeeds.emplace_back("139.59.241.121");
         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_main), std::end(chainparams_seed_main));
 

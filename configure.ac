@@ -31,7 +31,7 @@ fi
 
 BITCOIN_DAEMON_NAME=australiacashd
 BITCOIN_GUI_NAME=australiacash-qt
-BITCOIN_TEST_NAME=test_aus
+BITCOIN_TEST_NAME=test_australiacash
 BITCOIN_CLI_NAME=australiacash-cli
 BITCOIN_TX_NAME=australiacash-tx
 BITCOIN_UTIL_NAME=australiacash-util

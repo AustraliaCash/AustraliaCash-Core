@@ -43,7 +43,7 @@
   <true/>
 
   <key>CFBundleIdentifier</key>
-  <string>org.australiacashtraliacashfoundation.Aus-Qt</string>
+  <string>org.australiacashfoundation.Aus-Qt</string>
 
   <key>CFBundleURLTypes</key>
   <array>

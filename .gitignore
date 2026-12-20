@@ -3,7 +3,7 @@
 *.exe
 *.pdb
 
-src/bench/bench_aus
+src/bench/bench_australiacash
 src/aus
 src/australiacashd
 src/australiacash-cli
@@ -14,7 +14,7 @@ src/australiacash-util
 src/australiacash-chainstate
 src/australiacash-wallet
 src/test/fuzz/fuzz
-src/test/test_aus
+src/test/test_australiacash
 src/qt/test/test_australiacash-qt
 
 # autoreconf

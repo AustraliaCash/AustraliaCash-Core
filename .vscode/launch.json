@@ -85,7 +85,7 @@
             "name": "Test bitcoin ",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/src/test/test_aus",
+            "program": "${workspaceFolder}/src/test/test_australiacash",
             "args": ["--run_test=message_sign/message_sign"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",

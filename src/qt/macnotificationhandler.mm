@@ -13,7 +13,7 @@
 - (NSString *)__bundleIdentifier
 {
     if (self == [NSBundle mainBundle]) {
-        return @"org.australiacashtraliacashfoundation.Aus-Qt";
+        return @"org.australiacashfoundation.Aus-Qt";
     } else {
         return [self __bundleIdentifier];
     }

@@ -7,11 +7,11 @@ noinst_PROGRAMS += test/fuzz/fuzz
 endif
 
 if ENABLE_TESTS
-bin_PROGRAMS += test/test_aus
+bin_PROGRAMS += test/test_australiacash
 endif
 
 TEST_SRCDIR = test
-TEST_BINARY=test/test_aus$(EXEEXT)
+TEST_BINARY=test/test_australiacash$(EXEEXT)
 FUZZ_BINARY=test/fuzz/fuzz$(EXEEXT)
 
 JSON_TEST_FILES = \
@@ -389,7 +389,7 @@ endif
 if TARGET_WINDOWS
 else
 if ENABLE_BENCH
-	@echo "Running bench/bench_aus (one iteration sanity check, only high priority)..."
+	@echo "Running bench/bench_australiacash (one iteration sanity check, only high priority)..."
 #	$(BENCH_BINARY) -sanity-check -priority-level=high
 endif
 endif
