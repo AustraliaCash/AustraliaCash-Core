@@ -5,7 +5,7 @@
 bin_PROGRAMS += qt/australiacash-qt
 
 if BUILD_BITCOIN_GUI
-  bin_PROGRAMS += aus-gui
+  bin_PROGRAMS += australiacash-gui
 endif
 
 EXTRA_LIBRARIES += qt/libbitcoinqt.a

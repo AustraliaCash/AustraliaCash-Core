@@ -16,7 +16,7 @@
 
 namespace init {
 namespace {
-const char* EXE_NAME = "aus-node";
+const char* EXE_NAME = "australiacash-node";
 
 class BitcoinNodeInit : public interfaces::Init
 {

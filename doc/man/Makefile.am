@@ -17,11 +17,11 @@ if BUILD_BITCOIN_TX
 endif
 
 if BUILD_BITCOIN_UTIL
-  dist_man1_MANS+=aus-util.1
+  dist_man1_MANS+=australiacash-util.1
 endif
 
 if ENABLE_WALLET
 if BUILD_BITCOIN_WALLET
-  dist_man1_MANS+=aus-wallet.1
+  dist_man1_MANS+=australiacash-wallet.1
 endif
 endif

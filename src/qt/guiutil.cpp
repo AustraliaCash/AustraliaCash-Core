@@ -590,7 +590,7 @@ fs::path static GetAutostartFilePath()
     ChainType chain = gArgs.GetChainType();
     if (chain == ChainType::MAIN)
         return GetAutostartDir() / "aus.desktop";
-    return GetAutostartDir() / fs::u8path(strprintf("aus-%s.desktop", ChainTypeToString(chain)));
+    return GetAutostartDir() / fs::u8path(strprintf("australiacash-%s.desktop", ChainTypeToString(chain)));
 }
 
 bool GetStartOnSystemStartup()

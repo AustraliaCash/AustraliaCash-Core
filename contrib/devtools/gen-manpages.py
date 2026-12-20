@@ -11,8 +11,8 @@ BINARIES = [
 'src/australiacashd',
 'src/australiacash-cli',
 'src/australiacash-tx',
-'src/aus-wallet',
-'src/aus-util',
+'src/australiacash-wallet',
+'src/australiacash-util',
 'src/qt/australiacash-qt',
 ]
 

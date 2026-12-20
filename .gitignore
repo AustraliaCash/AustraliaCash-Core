@@ -7,12 +7,12 @@ src/bench/bench_aus
 src/aus
 src/australiacashd
 src/australiacash-cli
-src/aus-gui
-src/aus-node
+src/australiacash-gui
+src/australiacash-node
 src/australiacash-tx
-src/aus-util
-src/aus-chainstate
-src/aus-wallet
+src/australiacash-util
+src/australiacash-chainstate
+src/australiacash-wallet
 src/test/fuzz/fuzz
 src/test/test_aus
 src/qt/test/test_australiacash-qt

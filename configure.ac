@@ -34,12 +34,12 @@ BITCOIN_GUI_NAME=australiacash-qt
 BITCOIN_TEST_NAME=test_aus
 BITCOIN_CLI_NAME=australiacash-cli
 BITCOIN_TX_NAME=australiacash-tx
-BITCOIN_UTIL_NAME=aus-util
-BITCOIN_CHAINSTATE_NAME=aus-chainstate
-BITCOIN_WALLET_TOOL_NAME=aus-wallet
+BITCOIN_UTIL_NAME=australiacash-util
+BITCOIN_CHAINSTATE_NAME=australiacash-chainstate
+BITCOIN_WALLET_TOOL_NAME=australiacash-wallet
 dnl Multi Process
-BITCOIN_MP_NODE_NAME=aus-node
-BITCOIN_MP_GUI_NAME=aus-gui
+BITCOIN_MP_NODE_NAME=australiacash-node
+BITCOIN_MP_GUI_NAME=australiacash-gui
 
 dnl Unless the user specified ARFLAGS, force it to be cr
 dnl This is also the default as-of libtool 2.4.7
@@ -294,7 +294,7 @@ AC_ARG_WITH([mpgen],
 
 AC_ARG_ENABLE([multiprocess],
   [AS_HELP_STRING([--enable-multiprocess],
-  [build multiprocess aus-node, aus-wallet, and aus-gui executables in addition to monolithic australiacashd and australiacash-qt executables. Requires libmultiprocess library. Experimental (default is no)])],
+  [build multiprocess australiacash-node, australiacash-wallet, and australiacash-gui executables in addition to monolithic australiacashd and australiacash-qt executables. Requires libmultiprocess library. Experimental (default is no)])],
   [enable_multiprocess=$enableval],
   [enable_multiprocess=no])
 
@@ -1667,18 +1667,18 @@ AC_MSG_CHECKING([whether to build australiacash-tx])
 AM_CONDITIONAL([BUILD_BITCOIN_TX], [test $build_bitcoin_tx = "yes"])
 AC_MSG_RESULT($build_bitcoin_tx)
 
-AC_MSG_CHECKING([whether to build aus-wallet])
+AC_MSG_CHECKING([whether to build australiacash-wallet])
 AM_CONDITIONAL([BUILD_BITCOIN_WALLET], [test $build_bitcoin_wallet = "yes"])
 AC_MSG_RESULT($build_bitcoin_wallet)
 
-AC_MSG_CHECKING([whether to build aus-util])
+AC_MSG_CHECKING([whether to build australiacash-util])
 AM_CONDITIONAL([BUILD_BITCOIN_UTIL], [test $build_bitcoin_util = "yes"])
 AC_MSG_RESULT($build_bitcoin_util)
 
-AC_MSG_CHECKING([whether to build experimental aus-chainstate])
+AC_MSG_CHECKING([whether to build experimental australiacash-chainstate])
 if test "$build_bitcoin_chainstate" = "yes"; then
   if test "$build_experimental_kernel_lib" = "no"; then
-    AC_MSG_ERROR([experimental aus-chainstate cannot be built without the experimental auskernel library. Use --with-experimental-kernel-lib]);
+    AC_MSG_ERROR([experimental australiacash-chainstate cannot be built without the experimental auskernel library. Use --with-experimental-kernel-lib]);
   fi
 fi
 AM_CONDITIONAL([BUILD_BITCOIN_CHAINSTATE], [test $build_bitcoin_chainstate = "yes"])

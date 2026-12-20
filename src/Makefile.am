@@ -89,7 +89,7 @@ if BUILD_BITCOIND
 endif
 
 if BUILD_BITCOIN_NODE
-  bin_PROGRAMS += aus-node
+  bin_PROGRAMS += australiacash-node
 endif
 
 if BUILD_BITCOIN_CLI
@@ -102,16 +102,16 @@ endif
 
 if ENABLE_WALLET
 if BUILD_BITCOIN_WALLET
-  bin_PROGRAMS += aus-wallet
+  bin_PROGRAMS += australiacash-wallet
 endif
 endif
 
 if BUILD_BITCOIN_UTIL
-  bin_PROGRAMS += aus-util
+  bin_PROGRAMS += australiacash-util
 endif
 
 if BUILD_BITCOIN_CHAINSTATE
-  bin_PROGRAMS += aus-chainstate
+  bin_PROGRAMS += australiacash-chainstate
 endif
 
 .PHONY: FORCE check-symbols check-security
@@ -784,7 +784,7 @@ libbitcoin_cli_a_SOURCES = \
 nodist_libbitcoin_util_a_SOURCES = $(srcdir)/obj/build.h
 #
 
-# australiacashd & aus-node binaries #
+# australiacashd & australiacash-node binaries #
 bitcoin_daemon_sources = bitcoind.cpp
 bitcoin_bin_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 bitcoin_bin_cxxflags = $(AM_CXXFLAGS) $(PIE_FLAGS)
@@ -869,7 +869,7 @@ australiacash_wallet_LDFLAGS = $(bitcoin_bin_ldflags)
 australiacash_wallet_LDADD = $(LIBBITCOIN_WALLET_TOOL) $(bitcoin_bin_ldadd)
 
 if TARGET_WINDOWS
-australiacash_wallet_SOURCES += aus-wallet-res.rc
+australiacash_wallet_SOURCES += australiacash-wallet-res.rc
 endif
 #
 
@@ -880,7 +880,7 @@ australiacash_util_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 australiacash_util_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-australiacash_util_SOURCES += aus-util-res.rc
+australiacash_util_SOURCES += australiacash-util-res.rc
 endif
 
 australiacash_util_LDADD = \
@@ -892,7 +892,7 @@ australiacash_util_LDADD = \
   $(LIBSECP256K1)
 #
 
-# aus-chainstate binary #
+# australiacash-chainstate binary #
 australiacash_chainstate_SOURCES = bitcoin-chainstate.cpp
 australiacash_chainstate_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
 australiacash_chainstate_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)

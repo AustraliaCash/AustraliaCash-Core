@@ -121,14 +121,14 @@ jobs:
 
           test "$(find dist/linux-x86_64 -type f | wc -l)" -gt 0
 
-          tar -czf AUS-AUX-DEV-linux-x86_64.tar.gz \
+          tar -czf AUSTRALIACASH-AUX-DEV-linux-x86_64.tar.gz \
             -C dist/linux-x86_64 .
 
       - name: Upload Linux binaries
         uses: actions/upload-artifact@v4
         with:
-          name: AUS-AUX-DEV-Linux-x86_64
-          path: AUS-AUX-DEV-linux-x86_64.tar.gz
+          name: AUSTRALIACASH-AUX-DEV-Linux-x86_64
+          path: AUSTRALIACASH-AUX-DEV-linux-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 30
 
@@ -204,12 +204,12 @@ jobs:
           test "$(find dist/windows-x86_64 -type f | wc -l)" -gt 0
 
           cd dist
-          zip -r ../AUS-AUX-DEV-windows-x86_64.zip windows-x86_64
+          zip -r ../AUSTRALIACASH-AUX-DEV-windows-x86_64.zip windows-x86_64
 
       - name: Upload Windows binaries
         uses: actions/upload-artifact@v4
         with:
-          name: AUS-AUX-DEV-Windows-x86_64
-          path: AUS-AUX-DEV-windows-x86_64.zip
+          name: AUSTRALIACASH-AUX-DEV-Windows-x86_64
+          path: AUSTRALIACASH-AUX-DEV-windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
