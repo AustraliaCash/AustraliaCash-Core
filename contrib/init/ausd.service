@@ -1,7 +1,7 @@
 # It is not recommended to modify this file in-place, because it will
 # be overwritten during package upgrades. If you want to add further
 # options or overwrite existing ones then use
-# $ systemctl edit australiacashd.service
+# $ systemctl edit ausd.service
 # See "man systemd.service" for details.
 
 # Note that almost all daemon options could be specified in
@@ -18,9 +18,9 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/bin/australiacashd -pid=/run/australiacashd/australiacashd.pid \
+ExecStart=/usr/bin/ausd -pid=/run/ausd/ausd.pid \
                             -conf=/etc/aus/aus.conf \
-                            -datadir=/var/lib/australiacashd \
+                            -datadir=/var/lib/ausd \
                             -startupnotify='systemd-notify --ready' \
                             -shutdownnotify='systemd-notify --stopping'
 
@@ -33,7 +33,7 @@ ExecStartPre=/bin/chgrp aus /etc/aus
 
 Type=notify
 NotifyAccess=all
-PIDFile=/run/australiacashd/australiacashd.pid
+PIDFile=/run/ausd/ausd.pid
 
 Restart=on-failure
 TimeoutStartSec=infinity
@@ -46,16 +46,16 @@ TimeoutStopSec=600
 User=aus
 Group=aus
 
-# /run/australiacashd
-RuntimeDirectory=australiacashd
+# /run/ausd
+RuntimeDirectory=ausd
 RuntimeDirectoryMode=0710
 
 # /etc/aus
 ConfigurationDirectory=aus
 ConfigurationDirectoryMode=0710
 
-# /var/lib/australiacashd
-StateDirectory=australiacashd
+# /var/lib/ausd
+StateDirectory=ausd
 StateDirectoryMode=0710
 
 # Hardening measures

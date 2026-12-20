@@ -4,7 +4,7 @@
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test wallet load on startup.
 
-Verify that a australiacashd node can maintain list of wallets loading on startup
+Verify that a ausd node can maintain list of wallets loading on startup
 """
 from test_framework.test_framework import AustraliaCashTestFramework
 from test_framework.util import (

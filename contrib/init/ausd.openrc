@@ -5,23 +5,23 @@
 if [ -d "/var/lib/aus/.aus" ]; then
 	BITCOIND_DEFAULT_DATADIR="/var/lib/aus/.aus"
 else
-	BITCOIND_DEFAULT_DATADIR="/var/lib/australiacashd"
+	BITCOIND_DEFAULT_DATADIR="/var/lib/ausd"
 fi
 
 BITCOIND_CONFIGFILE=${BITCOIND_CONFIGFILE:-/etc/aus/aus.conf}
-BITCOIND_PIDDIR=${BITCOIND_PIDDIR:-/var/run/australiacashd}
-BITCOIND_PIDFILE=${BITCOIND_PIDFILE:-${BITCOIND_PIDDIR}/australiacashd.pid}
+BITCOIND_PIDDIR=${BITCOIND_PIDDIR:-/var/run/ausd}
+BITCOIND_PIDFILE=${BITCOIND_PIDFILE:-${BITCOIND_PIDDIR}/ausd.pid}
 BITCOIND_DATADIR=${BITCOIND_DATADIR:-${BITCOIND_DEFAULT_DATADIR}}
 BITCOIND_USER=${BITCOIND_USER:-${BITCOIN_USER:-aus}}
 BITCOIND_GROUP=${BITCOIND_GROUP:-aus}
-BITCOIND_BIN=${BITCOIND_BIN:-/usr/bin/australiacashd}
+BITCOIND_BIN=${BITCOIND_BIN:-/usr/bin/ausd}
 BITCOIND_NICE=${BITCOIND_NICE:-${NICELEVEL:-0}}
 BITCOIND_OPTS="${BITCOIND_OPTS:-${BITCOIN_OPTS}}"
 
 name="AustraliaCash Core Daemon"
 description="Aus cryptocurrency P2P network daemon"
 
-command="/usr/bin/australiacashd"
+command="/usr/bin/ausd"
 command_args="-pid=\"${BITCOIND_PIDFILE}\" \
 		-conf=\"${BITCOIND_CONFIGFILE}\" \
 		-datadir=\"${BITCOIND_DATADIR}\" \
@@ -72,7 +72,7 @@ checkconfig()
 	if grep -qs '^rpcuser=' "${BITCOIND_CONFIGFILE}" && \
 		! grep -qs '^rpcpassword=' "${BITCOIND_CONFIGFILE}" ; then
 		eerror ""
-		eerror "ERROR: You must set a secure rpcpassword to run australiacashd."
+		eerror "ERROR: You must set a secure rpcpassword to run ausd."
 		eerror "The setting must appear in ${BITCOIND_CONFIGFILE}"
 		eerror ""
 		eerror "This password is security critical to securing wallets "

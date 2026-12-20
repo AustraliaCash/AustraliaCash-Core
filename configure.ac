@@ -1,10 +1,10 @@
 AC_PREREQ([2.69])
-define(_CLIENT_VERSION_MAJOR, 1)
-define(_CLIENT_VERSION_MINOR, 18)
+define(_CLIENT_VERSION_MAJOR, 3)
+define(_CLIENT_VERSION_MINOR, 0)
 define(_CLIENT_VERSION_BUILD, 0)
-define(_CLIENT_VERSION_RC, 1)
+define(_CLIENT_VERSION_RC, 2)
 define(_CLIENT_VERSION_IS_RELEASE, false)
-define(_COPYRIGHT_YEAR, 2026)
+define(_COPYRIGHT_YEAR, 2024)
 define(_COPYRIGHT_HOLDERS,[The %s developers])
 define(_COPYRIGHT_HOLDERS_SUBSTITUTION,[[AustraliaCash Core]])
 AC_INIT([Aus core],m4_join([.], _CLIENT_VERSION_MAJOR, _CLIENT_VERSION_MINOR, _CLIENT_VERSION_BUILD)m4_if(_CLIENT_VERSION_RC, [0], [], [rc]_CLIENT_VERSION_RC),[https://github.com/nintondo/australiacash/issues],[bitcoin],[https://nintondo.io/])
@@ -29,11 +29,11 @@ if test -n "$PKG_CONFIG_LIBDIR"; then
   PKG_CONFIG="env PKG_CONFIG_LIBDIR=$PKG_CONFIG_LIBDIR $PKG_CONFIG"
 fi
 
-BITCOIN_DAEMON_NAME=australiacashd
-BITCOIN_GUI_NAME=australiacash-qt
+BITCOIN_DAEMON_NAME=ausd
+BITCOIN_GUI_NAME=aus-qt
 BITCOIN_TEST_NAME=test_aus
-BITCOIN_CLI_NAME=australiacash-cli
-BITCOIN_TX_NAME=australiacash-tx
+BITCOIN_CLI_NAME=aus-cli
+BITCOIN_TX_NAME=aus-tx
 BITCOIN_UTIL_NAME=aus-util
 BITCOIN_CHAINSTATE_NAME=aus-chainstate
 BITCOIN_WALLET_TOOL_NAME=aus-wallet
@@ -294,7 +294,7 @@ AC_ARG_WITH([mpgen],
 
 AC_ARG_ENABLE([multiprocess],
   [AS_HELP_STRING([--enable-multiprocess],
-  [build multiprocess aus-node, aus-wallet, and aus-gui executables in addition to monolithic australiacashd and australiacash-qt executables. Requires libmultiprocess library. Experimental (default is no)])],
+  [build multiprocess aus-node, aus-wallet, and aus-gui executables in addition to monolithic ausd and aus-qt executables. Requires libmultiprocess library. Experimental (default is no)])],
   [enable_multiprocess=$enableval],
   [enable_multiprocess=no])
 
@@ -1655,15 +1655,15 @@ if test "$build_multiprocess" != "no"; then
   AC_SUBST(MPGEN_PREFIX)
 fi
 
-AC_MSG_CHECKING([whether to build australiacashd])
+AC_MSG_CHECKING([whether to build ausd])
 AM_CONDITIONAL([BUILD_BITCOIND], [test $build_bitcoind = "yes"])
 AC_MSG_RESULT($build_bitcoind)
 
-AC_MSG_CHECKING([whether to build australiacash-cli])
+AC_MSG_CHECKING([whether to build aus-cli])
 AM_CONDITIONAL([BUILD_BITCOIN_CLI], [test $build_bitcoin_cli = "yes"])
 AC_MSG_RESULT($build_bitcoin_cli)
 
-AC_MSG_CHECKING([whether to build australiacash-tx])
+AC_MSG_CHECKING([whether to build aus-tx])
 AM_CONDITIONAL([BUILD_BITCOIN_TX], [test $build_bitcoin_tx = "yes"])
 AC_MSG_RESULT($build_bitcoin_tx)
 
@@ -1800,7 +1800,7 @@ if test "$bitcoin_enable_qt" != "no"; then
     AC_MSG_WARN([xgettext is required to update qt translations])
   fi
 
-  AC_MSG_CHECKING([whether to build test_australiacash-qt])
+  AC_MSG_CHECKING([whether to build test_aus-qt])
   if test "$use_gui_tests$bitcoin_enable_qt_test" = "yesyes"; then
     AC_MSG_RESULT([yes])
     BUILD_TEST_QT="yes"

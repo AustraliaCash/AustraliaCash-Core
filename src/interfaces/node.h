@@ -65,7 +65,7 @@ public:
     virtual std::string getName() = 0;
 };
 
-//! Top-level interface for a bitcoin node (australiacashd process).
+//! Top-level interface for a bitcoin node (ausd process).
 class Node
 {
 public:

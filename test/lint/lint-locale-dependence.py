@@ -3,24 +3,24 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #
-# Be aware that australiacashd and australiacash-qt differ in terms of localization: Qt
+# Be aware that ausd and australiacash-qt differ in terms of localization: Qt
 # opts in to POSIX localization by running setlocale(LC_ALL, "") on startup,
-# whereas no such call is made in australiacashd.
+# whereas no such call is made in ausd.
 #
 # Qt runs setlocale(LC_ALL, "") on initialization. This installs the locale
 # specified by the user's LC_ALL (or LC_*) environment variable as the new
 # C locale.
 #
-# In contrast, australiacashd does not opt in to localization -- no call to
+# In contrast, ausd does not opt in to localization -- no call to
 # setlocale(LC_ALL, "") is made and the environment variables LC_* are
 # thus ignored.
 #
-# This results in situations where australiacashd is guaranteed to be running
+# This results in situations where ausd is guaranteed to be running
 # with the classic locale ("C") whereas the locale of australiacash-qt will vary
 # depending on the user's environment variables.
 #
 # An example: Assuming the environment variable LC_ALL=de_DE then the
-# call std::to_string(1.23) will return "1.230000" in australiacashd but
+# call std::to_string(1.23) will return "1.230000" in ausd but
 # "1,230000" in australiacash-qt.
 #
 # From the Qt documentation:

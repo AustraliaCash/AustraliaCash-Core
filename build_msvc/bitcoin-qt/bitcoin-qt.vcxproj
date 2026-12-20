@@ -10,7 +10,7 @@
   <ItemGroup>
     <ClCompile Include="..\..\src\qt\main.cpp" />
     <ClCompile Include="..\..\src\init\bitcoin-qt.cpp" />
-    <ResourceCompile Include="..\..\src\qt\res\australiacash-qt-res.rc" />
+    <ResourceCompile Include="..\..\src\qt\res\aus-qt-res.rc" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\libbitcoin_consensus\libbitcoin_consensus.vcxproj">

@@ -13,7 +13,7 @@
 class ArgsManager;
 
 /**
- * CBaseChainParams defines the base parameters (shared between australiacash-cli and australiacashd)
+ * CBaseChainParams defines the base parameters (shared between aus-cli and ausd)
  * of a given instance of the Aus system.
  */
 class CBaseChainParams

@@ -1,8 +1,8 @@
 # Disable files from being included in completions by default
-complete --command australiacashd --no-files
+complete --command ausd --no-files
 
 # Extract options
-function __fish_australiacashd_get_options
+function __fish_ausd_get_options
     argparse 'nofiles' -- $argv
     set --local cmd (commandline -opc)[1]
     set --local options
@@ -21,15 +21,15 @@ end
 
 # Add options with file completion
 complete \
-    --command australiacashd \
-    --arguments "(__fish_australiacashd_get_options)"
+    --command ausd \
+    --arguments "(__fish_ausd_get_options)"
 # Enable file completions only if the commandline now contains a `*.=` style option
-complete --command australiacashd \
+complete --command ausd \
     --condition 'string match --regex -- ".*=" (commandline -pt)' \
     --force-files
 
 # Add options without file completion
 complete \
-    --command australiacashd \
-    --arguments "(__fish_australiacashd_get_options --nofiles)"
+    --command ausd \
+    --arguments "(__fish_ausd_get_options --nofiles)"
 

@@ -108,10 +108,10 @@ jobs:
           mkdir -p dist/linux-x86_64
 
           for f in \
-            src/australiacashd \
-            src/australiacash-cli \
-            src/australiacash-tx \
-            src/qt/australiacash-qt
+            src/ausd \
+            src/aus-cli \
+            src/aus-tx \
+            src/qt/aus-qt
           do
             if [ -f "$f" ]; then
               cp "$f" dist/linux-x86_64/
@@ -190,10 +190,10 @@ jobs:
           mkdir -p dist/windows-x86_64
 
           for f in \
-            src/australiacashd.exe \
-            src/australiacash-cli.exe \
-            src/australiacash-tx.exe \
-            src/qt/australiacash-qt.exe
+            src/ausd.exe \
+            src/aus-cli.exe \
+            src/aus-tx.exe \
+            src/qt/aus-qt.exe
           do
             if [ -f "$f" ]; then
               cp "$f" dist/windows-x86_64/

@@ -15,13 +15,13 @@ BEGIN
         BLOCK "040904E4" // U.S. English - multilingual (hex)
         BEGIN
             VALUE "CompanyName",        "AustraliaCash"
-            VALUE "FileDescription",    "australiacash-cli (JSON-RPC client for " PACKAGE_NAME ")"
+            VALUE "FileDescription",    "aus-cli (JSON-RPC client for " PACKAGE_NAME ")"
             VALUE "FileVersion",        PACKAGE_VERSION
-            VALUE "InternalName",       "australiacash-cli"
+            VALUE "InternalName",       "aus-cli"
             VALUE "LegalCopyright",     COPYRIGHT_STR
             VALUE "LegalTrademarks1",   "Distributed under the MIT software license, see the accompanying file COPYING or http://www.opensource.org/licenses/mit-license.php."
-            VALUE "OriginalFilename",   "australiacash-cli.exe"
-            VALUE "ProductName",        "australiacash-cli"
+            VALUE "OriginalFilename",   "aus-cli.exe"
+            VALUE "ProductName",        "aus-cli"
             VALUE "ProductVersion",     PACKAGE_VERSION
         END
     END
