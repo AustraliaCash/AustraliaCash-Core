@@ -86,7 +86,7 @@ class NetTracepointTest(AustraliaCashTestFramework):
 
     def skip_test_if_missing_module(self):
         self.skip_if_platform_not_linux()
-        self.skip_if_no_ausd_tracepoints()
+        self.skip_if_no_australiacashd_tracepoints()
         self.skip_if_no_python_bcc()
         self.skip_if_no_bpf_permissions()
 
@@ -149,7 +149,7 @@ class NetTracepointTest(AustraliaCashTestFramework):
         bpf["inbound_messages"].open_perf_buffer(handle_inbound)
         bpf["outbound_messages"].open_perf_buffer(handle_outbound)
 
-        self.log.info("connect a P2P test node to our ausd node")
+        self.log.info("connect a P2P test node to our australiacashd node")
         test_node = P2PInterface()
         self.nodes[0].add_p2p_connection(test_node)
         bpf.perf_buffer_poll(timeout=200)

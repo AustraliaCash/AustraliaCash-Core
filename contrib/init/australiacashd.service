@@ -1,26 +1,26 @@
 # It is not recommended to modify this file in-place, because it will
 # be overwritten during package upgrades. If you want to add further
 # options or overwrite existing ones then use
-# $ systemctl edit ausd.service
+# $ systemctl edit australiacashd.service
 # See "man systemd.service" for details.
 
 # Note that almost all daemon options could be specified in
-# /etc/aus/aus.conf, but keep in mind those explicitly
+# /etc/aus/australiacash.conf, but keep in mind those explicitly
 # specified as arguments in ExecStart= will override those in the
 # config file.
 
 [Unit]
 Description=Aus daemon
-Documentation=https://github.com/nintondo/australiacash/blob/master/doc/init.md
+Documentation=https://github.com/AustraliaCash/AustraliaCash-Core/blob/master/doc/init.md
 
 # https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/bin/ausd -pid=/run/ausd/ausd.pid \
-                            -conf=/etc/aus/aus.conf \
-                            -datadir=/var/lib/ausd \
+ExecStart=/usr/bin/australiacashd -pid=/run/australiacashd/australiacashd.pid \
+                            -conf=/etc/aus/australiacash.conf \
+                            -datadir=/var/lib/australiacashd \
                             -startupnotify='systemd-notify --ready' \
                             -shutdownnotify='systemd-notify --stopping'
 
@@ -33,7 +33,7 @@ ExecStartPre=/bin/chgrp aus /etc/aus
 
 Type=notify
 NotifyAccess=all
-PIDFile=/run/ausd/ausd.pid
+PIDFile=/run/australiacashd/australiacashd.pid
 
 Restart=on-failure
 TimeoutStartSec=infinity
@@ -46,16 +46,16 @@ TimeoutStopSec=600
 User=aus
 Group=aus
 
-# /run/ausd
-RuntimeDirectory=ausd
+# /run/australiacashd
+RuntimeDirectory=australiacashd
 RuntimeDirectoryMode=0710
 
 # /etc/aus
 ConfigurationDirectory=aus
 ConfigurationDirectoryMode=0710
 
-# /var/lib/ausd
-StateDirectory=ausd
+# /var/lib/australiacashd
+StateDirectory=australiacashd
 StateDirectoryMode=0710
 
 # Hardening measures

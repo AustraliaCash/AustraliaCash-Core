@@ -132,15 +132,15 @@ def print_message(event, inbound):
           )
 
 
-def main(ausd_path):
-    ausd_with_usdts = USDT(path=str(ausd_path))
+def main(australiacashd_path):
+    australiacashd_with_usdts = USDT(path=str(australiacashd_path))
 
     # attaching the trace functions defined in the BPF program to the tracepoints
-    ausd_with_usdts.enable_probe(
+    australiacashd_with_usdts.enable_probe(
         probe="inbound_message", fn_name="trace_inbound_message")
-    ausd_with_usdts.enable_probe(
+    australiacashd_with_usdts.enable_probe(
         probe="outbound_message", fn_name="trace_outbound_message")
-    bpf = BPF(text=program, usdt_contexts=[ausd_with_usdts])
+    bpf = BPF(text=program, usdt_contexts=[australiacashd_with_usdts])
 
     # BCC: perf buffer handle function for inbound_messages
     def handle_inbound(_, data, size):
@@ -177,7 +177,7 @@ def main(ausd_path):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("USAGE:", sys.argv[0], "path/to/ausd")
+        print("USAGE:", sys.argv[0], "path/to/australiacashd")
         exit()
     path = sys.argv[1]
     main(path)

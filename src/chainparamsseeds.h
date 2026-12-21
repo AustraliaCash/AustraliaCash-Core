@@ -2,7 +2,7 @@
 #define BITCOIN_CHAINPARAMSSEEDS_H
 /**
  * List of fixed seed nodes for the AustraliaCash network
- * (converted from AustraliaCash-Core pnSeed6_* by patch_ausaux.py)
+ * (converted from AustraliaCash-Core pnSeed6_* by patch_australiacashaux.py)
  *
  * Each record is a BIP155 serialized (networkID, addr, port) tuple.
  */

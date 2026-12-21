@@ -1,15 +1,15 @@
-# bash programmable completion for ausd(1) and australiacash-qt(1)
+# bash programmable completion for australiacashd(1) and australiacash-qt(1)
 # Copyright (c) 2012-2022 The Bitcoin Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-_ausd() {
+_australiacashd() {
     local cur prev words=() cword
-    local ausd
+    local australiacashd
 
-    # save and use original argument to invoke ausd for -help
+    # save and use original argument to invoke australiacashd for -help
     # it might not be in $PATH
-    ausd="$1"
+    australiacashd="$1"
 
     COMPREPLY=()
     _get_comp_words_by_ref -n = cur prev words cword
@@ -33,7 +33,7 @@ _ausd() {
             # only parse -help if sensible
             if [[ -z "$cur" || "$cur" =~ ^- ]]; then
                 local helpopts
-                helpopts=$($ausd -help 2>&1 | awk '$1 ~ /^-/ { sub(/=.*/, "="); print $1 }' )
+                helpopts=$($australiacashd -help 2>&1 | awk '$1 ~ /^-/ { sub(/=.*/, "="); print $1 }' )
                 COMPREPLY=( $( compgen -W "$helpopts" -- "$cur" ) )
             fi
 
@@ -45,7 +45,7 @@ _ausd() {
             ;;
     esac
 } &&
-complete -F _ausd ausd australiacash-qt
+complete -F _australiacashd australiacashd australiacash-qt
 
 # Local variables:
 # mode: shell-script

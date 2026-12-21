@@ -442,7 +442,7 @@ bool openBitcoinConf()
 
     configFile.close();
 
-    /* Open aus.conf with the associated application */
+    /* Open australiacash.conf with the associated application */
     bool res = QDesktopServices::openUrl(QUrl::fromLocalFile(PathToQString(pathConfig)));
 #ifdef Q_OS_MACOS
     // Workaround for macOS-specific behavior; see #15409.
@@ -590,7 +590,7 @@ fs::path static GetAutostartFilePath()
     ChainType chain = gArgs.GetChainType();
     if (chain == ChainType::MAIN)
         return GetAutostartDir() / "aus.desktop";
-    return GetAutostartDir() / fs::u8path(strprintf("aus-%s.desktop", ChainTypeToString(chain)));
+    return GetAutostartDir() / fs::u8path(strprintf("australiacash-%s.desktop", ChainTypeToString(chain)));
 }
 
 bool GetStartOnSystemStartup()

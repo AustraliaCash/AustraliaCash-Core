@@ -106,7 +106,7 @@ class CoinSelectionTracepointTest(AustraliaCashTestFramework):
 
     def skip_test_if_missing_module(self):
         self.skip_if_platform_not_linux()
-        self.skip_if_no_ausd_tracepoints()
+        self.skip_if_no_australiacashd_tracepoints()
         self.skip_if_no_python_bcc()
         self.skip_if_no_bpf_permissions()
         self.skip_if_no_wallet()
