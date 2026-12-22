@@ -189,7 +189,7 @@ public:
         bech32_hrp = "aus";
 
         vSeeds.emplace_back("australiacash.org");
-        vSeeds.emplace_back("recovery.australiacash.org");
+        vSeeds.emplace_back("139.84.198.41");
         vSeeds.emplace_back("139.59.241.121");
         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_main), std::end(chainparams_seed_main));
 
@@ -227,9 +227,9 @@ public:
         };
 
         chainTxData = ChainTxData{
-            .nTime    = 1791133106,
-            .nTxCount = 1266819,
-            .dTxRate  = 0.04020786024531231,
+            .nTime    = 1797925288,
+            .nTxCount = 847101,
+            .dTxRate  = 0.00084123204531231,
         };
     }
 };
@@ -312,7 +312,7 @@ public:
 
         bech32_hrp = "taus";
 
-        vSeeds.emplace_back("australiacash.org");
+        vSeeds.emplace_back("139.84.198.41");
         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_test), std::end(chainparams_seed_test));
 
         fDefaultConsistencyChecks = false;
