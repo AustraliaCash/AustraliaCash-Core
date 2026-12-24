@@ -2,9 +2,11 @@
 
 **The AustraliaCash blockchain — rebuilt, modernised and moving forward.**
 
-AustraliaCash (AUS) is a decentralised, peer-to-peer cryptocurrency originally developed in 2018. AustraliaCash Core is the reference full-node software used to participate in the AustraliaCash network, validate transactions, maintain the blockchain and communicate with other nodes.
+AustraliaCash (AUS) is an independent, decentralised peer-to-peer cryptocurrency originally established in 2018.
 
-This repository continues the original AustraliaCash project, bringing its historic codebase forward through an extensive upgrade to a modern Bitcoin-derived architecture while working to preserve the identity and compatibility of the original AUS blockchain.
+AustraliaCash Core is the reference full-node software powering the AustraliaCash network. It enables users to participate in the network, validate transactions and blocks, maintain the blockchain, manage wallets and communicate with other nodes.
+
+This release represents a major modernisation of the original AustraliaCash codebase, bringing its historic blockchain implementation forward through an extensively upgraded Bitcoin-derived architecture while preserving the identity, consensus rules and compatibility of the original AUS blockchain.
 
 ---
 
@@ -16,34 +18,40 @@ This repository continues the original AustraliaCash project, bringing its histo
 | Currency | AustraliaCash |
 | Ticker | AUS |
 | Blockchain | AustraliaCash |
-| Original project | 2018 |
+| Established | 2018 |
 | Software | AustraliaCash Core |
 | Repository | AustraliaCash-Core |
-| Development status | Active development |
-| Primary network | Testnet |
-| Mainnet | Compatibility retained for controlled testing |
+| Release status | Production release |
+| Mainnet | **Active** |
+| Testnet | Available for testing and development |
+| Development | Ongoing |
 
-## Development
+## Release Overview
 
-AustraliaCash Core is undergoing a significant codebase modernisation.
+AustraliaCash Core has undergone a substantial codebase modernisation, bringing the original project into a modern Bitcoin-derived software architecture.
 
-The upgrade brings the original AustraliaCash implementation forward using a newer Bitcoin-derived codebase, incorporating improvements to the underlying node architecture, build system, networking, wallet infrastructure and blockchain functionality.
+The upgraded implementation incorporates improvements across the core node, blockchain validation, networking, wallet infrastructure, build system and supporting dependencies.
 
-Development priorities include:
+The objective has been to modernise the underlying technology without losing the original AustraliaCash blockchain identity.
 
-- Preserving original AustraliaCash blockchain compatibility.
-- Maintaining historical address and key compatibility.
-- Modernising the underlying Core implementation.
-- Updating build infrastructure and dependencies.
-- Improving wallet and node functionality.
-- Maintaining compatibility with existing blockchain data where applicable.
-- Expanding testing, validation and network infrastructure.
+### Key Improvements
+
+- Modernised Bitcoin-derived Core architecture.
+- Updated build infrastructure and dependencies.
+- Improved blockchain validation and chain management.
+- Restored maximum reorganisation length protection.
+- Updated networking and node infrastructure.
+- Improved wallet and transaction handling.
+- Preserved historical AustraliaCash address and key compatibility.
+- Maintained original blockchain parameters and consensus requirements.
+- Updated testing and continuous integration infrastructure.
+- Production-ready mainnet configuration.
 
 ## Network Compatibility
 
-AustraliaCash development prioritises preserving the original blockchain identity and historical compatibility.
+Preserving the original AustraliaCash blockchain and historical compatibility has been a central priority throughout the modernisation.
 
-Particular attention is being given to:
+The implementation maintains focus on:
 
 - Original AUS address formats.
 - Public and private key encoding.
@@ -51,18 +59,21 @@ Particular attention is being given to:
 - Genesis block and historical chain data.
 - Network identifiers and protocol compatibility.
 - Wallet restoration and existing funds.
+- Compatibility with the original AustraliaCash network.
 
-**Important:** A modernised codebase does not automatically guarantee compatibility with every historical wallet or blockchain feature. Compatibility must be verified through testing.
+The modernised codebase is intended to continue the original AustraliaCash blockchain rather than introduce an unrelated replacement network.
 
-## Testnet & Mainnet
+## Mainnet & Testnet
 
-The current development focus is the AustraliaCash test network.
+**AustraliaCash Mainnet is active.**
 
-The software is also being maintained with mainnet compatibility for controlled testing and validation against the original AustraliaCash blockchain.
+This release supports the production AustraliaCash network and its original blockchain identity.
 
-Testnet is the recommended environment for development, experimentation, wallet testing and node validation.
+Mainnet is the primary network for AUS users, miners, node operators and wallet services.
 
-Mainnet users should exercise caution and verify wallet backups and blockchain compatibility before deploying upgraded software.
+Testnet remains available for development, experimentation, software testing and validation of future updates without affecting the production blockchain.
+
+Users upgrading from earlier AustraliaCash software should always maintain secure wallet backups and verify their installation and blockchain synchronisation before relying on the upgraded software.
 
 ## Building
 
@@ -102,13 +113,13 @@ For additional platform-specific dependencies and build options, refer to the do
 
 After building, the node binaries are available in the `src/` directory.
 
-Start the daemon:
+Start the AustraliaCash daemon:
 
 ```bash
 ./src/australiacashd -daemon
 ```
 
-Access the command-line interface:
+Check blockchain status:
 
 ```bash
 ./src/australiacash-cli getblockchaininfo
@@ -120,13 +131,9 @@ Stop the node:
 ./src/australiacash-cli stop
 ```
 
-Actual network selection and configuration depend on the network parameters compiled into the release.
+Network selection and configuration depend on the network parameters compiled into the release.
 
 ## Repository Structure
-
-The repository contains the AustraliaCash Core source code, build infrastructure, wallet components, networking implementation, testing infrastructure and supporting documentation.
-
-Important directories include:
 
 | Directory | Purpose |
 |---|---|
@@ -141,33 +148,39 @@ Important directories include:
 
 AustraliaCash Core is cryptocurrency infrastructure software.
 
-Always maintain secure backups of wallet data and private keys.
+Users should maintain secure, independently stored backups of wallet files and private keys.
 
-Do not use experimental builds to manage significant funds without independently verifying their compatibility and stability.
+Always obtain software from the official AustraliaCash repository and verify release information before installation.
 
-Report suspected security vulnerabilities privately rather than publishing exploitable details.
+Security vulnerabilities should be reported privately so they can be investigated and addressed responsibly.
 
 ## Contributing
 
-Development contributions, bug reports, testing and code reviews are welcome.
+AustraliaCash remains an actively maintained open-source project.
+
+Contributions, bug reports, testing and code reviews are welcome.
 
 When contributing:
 
 1. Keep changes focused and documented.
-2. Preserve historical AustraliaCash compatibility wherever possible.
+2. Preserve historical AustraliaCash compatibility.
 3. Test changes before submitting pull requests.
 4. Ensure builds and applicable CI checks pass.
-5. Clearly identify any changes affecting consensus, wallet compatibility or network behaviour.
+5. Clearly identify changes affecting consensus, wallet compatibility or network behaviour.
 
-Please submit changes through GitHub pull requests.
+Contributions should be submitted through GitHub pull requests.
 
 ## Project History
 
 AustraliaCash began in 2018 as an independent cryptocurrency project.
 
-This repository represents the continued development of that original project, with the goal of preserving its identity while bringing its underlying software infrastructure into a modern, maintainable state.
+This release marks a significant milestone in its continued development: the original AustraliaCash codebase has been brought forward into a modern Core architecture while retaining its established blockchain identity.
 
-The objective is straightforward: **preserve AustraliaCash, modernise its technology and build a solid foundation for its future.**
+The work represents a commitment to continuity, compatibility and long-term maintainability.
+
+The objective remains straightforward:
+
+**Preserve AustraliaCash. Modernise its technology. Strengthen its foundations for the future.**
 
 ---
 
