@@ -95,6 +95,7 @@ static constexpr std::chrono::hours DATABASE_WRITE_INTERVAL{1};
 static constexpr std::chrono::hours DATABASE_FLUSH_INTERVAL{24};
 /** Maximum age of our tip for us to be considered current for fee estimation */
 static constexpr std::chrono::hours MAX_FEE_ESTIMATION_TIP_AGE{3};
+uint64_t nMaxReorgLength = DEFAULT_MAX_REORG_LENGTH;
 const std::vector<std::string> CHECKLEVEL_DOC {
     "level 0 reads the blocks from disk",
     "level 1 verifies block validity",
@@ -113,6 +114,18 @@ static constexpr int PRUNE_LOCK_BUFFER{10};
 GlobalMutex g_best_block_mutex;
 std::condition_variable g_best_block_cv;
 uint256 g_best_block;
+
+static bool CheckMaxReorgLength(const CChain& chain,
+                                const CBlockIndex* pindexOldTip,
+                                const CBlockIndex* pindexNew)
+{
+    const CBlockIndex* pindexFork = chain.FindFork(pindexNew);
+    auto reorgLength = pindexOldTip
+        ? pindexOldTip->nHeight - (pindexFork ? pindexFork->nHeight : -1)
+        : 0;
+
+    return reorgLength <= nMaxReorgLength;
+}
 
 const CBlockIndex* Chainstate::FindForkInGlobalIndex(const CBlockLocator& locator) const
 {
@@ -3179,6 +3192,9 @@ bool Chainstate::ActivateBestChainStep(BlockValidationState& state, CBlockIndex*
     const CBlockIndex* pindexOldTip = m_chain.Tip();
     const CBlockIndex* pindexFork = m_chain.FindFork(pindexMostWork);
 
+    // Reject fork if reorg is too long.
+    assert(CheckMaxReorgLength(m_chain, pindexOldTip, pindexFork));
+
     // Disconnect active blocks which are no longer in the best chain.
     bool fBlocksDisconnected = false;
     DisconnectedBlockTransactions disconnectpool{MAX_DISCONNECTED_TX_POOL_SIZE * 1000};
@@ -4069,6 +4085,15 @@ bool ChainstateManager::AcceptBlockHeader(const CBlockHeader& block, BlockValida
         if (!ContextualCheckBlockHeader(block, state, m_blockman, *this, pindexPrev, m_options.adjusted_time_callback())) {
             LogPrint(BCLog::VALIDATION, "%s: Consensus::ContextualCheckBlockHeader: %s, %s\n", __func__, hash.ToString(), state.ToString());
             return false;
+        }
+
+        // Reject headers that would violate the maximum reorg length.
+        const CChain& active_chain = ActiveChainstate().m_chain;
+
+        if (!CheckMaxReorgLength(active_chain, active_chain.Tip(), pindexPrev)) {
+            return state.Invalid(BlockValidationResult::BLOCK_INVALID_PREV,
+                                 "bad-prevblk",
+                                 "prev chain violates max reorg length");
         }
 
         /* Determine if this block descends from any block which has been found
