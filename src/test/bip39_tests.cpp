@@ -7,7 +7,9 @@
 #include <bip39.h>
 #include <util/strencodings.h>
 
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -28,6 +30,16 @@ BOOST_AUTO_TEST_CASE(bip39_english_zero_entropy_vector)
     std::array<unsigned char, 64> seed{};
     BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "TREZOR", seed));
     BOOST_CHECK_EQUAL(HexStr(seed), "c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04");
+}
+
+BOOST_AUTO_TEST_CASE(bip39_nfkd_passphrase_equivalence)
+{
+    const std::string mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
+    std::array<unsigned char, 64> composed{};
+    std::array<unsigned char, 64> decomposed{};
+    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "\\xc3\\xa9", composed));
+    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "e\\xcc\\x81", decomposed));
+    BOOST_CHECK(composed == decomposed);
 }
 
 BOOST_AUTO_TEST_CASE(bip39_rejects_invalid_checksum_and_word)
