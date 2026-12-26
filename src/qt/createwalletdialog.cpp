@@ -45,6 +45,7 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     ui->verticalLayout->insertWidget(8, mnemonic_passphrase);
     connect(recovery_checkbox, &QCheckBox::toggled, this, [this, recovery_phrase](bool checked) {
         recovery_phrase->setVisible(checked);
+        ui->buttonBox->button(QDialogButtonBox::Ok)->setText(checked ? tr("Restore") : tr("Create"));
         ui->encrypt_wallet_checkbox->setEnabled(true);
         ui->disable_privkeys_checkbox->setEnabled(!checked);
         ui->blank_wallet_checkbox->setEnabled(!checked);
