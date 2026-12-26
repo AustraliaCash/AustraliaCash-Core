@@ -37,22 +37,19 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     mnemonic_passphrase->setObjectName("mnemonic_passphrase");
     mnemonic_passphrase->setEchoMode(QLineEdit::Password);
     mnemonic_passphrase->setPlaceholderText(tr("Separate from wallet encryption"));
-    mnemonic_passphrase->setVisible(false);
-    mnemonic_passphrase_label->setVisible(false);
-    ui->verticalLayout->insertWidget(3, recovery_checkbox);
-    ui->verticalLayout->insertWidget(4, recovery_phrase);
-    ui->verticalLayout->insertWidget(5, mnemonic_passphrase_label);
-    ui->verticalLayout->insertWidget(6, mnemonic_passphrase);
+    mnemonic_passphrase->setVisible(true);
+    mnemonic_passphrase_label->setVisible(true);
+    ui->verticalLayout->insertWidget(5, recovery_checkbox);
+    ui->verticalLayout->insertWidget(6, recovery_phrase);
+    ui->verticalLayout->insertWidget(7, mnemonic_passphrase_label);
+    ui->verticalLayout->insertWidget(8, mnemonic_passphrase);
     connect(recovery_checkbox, &QCheckBox::toggled, this, [this, recovery_phrase, mnemonic_passphrase, mnemonic_passphrase_label](bool checked) {
         recovery_phrase->setVisible(checked);
-        mnemonic_passphrase->setVisible(checked);
-        mnemonic_passphrase_label->setVisible(checked);
-        ui->encrypt_wallet_checkbox->setEnabled(!checked);
+        ui->encrypt_wallet_checkbox->setEnabled(true);
         ui->disable_privkeys_checkbox->setEnabled(!checked);
         ui->blank_wallet_checkbox->setEnabled(!checked);
         ui->external_signer_checkbox->setEnabled(!checked && m_has_signers);
         if (checked) {
-            ui->encrypt_wallet_checkbox->setChecked(false);
             ui->disable_privkeys_checkbox->setChecked(false);
             ui->blank_wallet_checkbox->setChecked(false);
             ui->external_signer_checkbox->setChecked(false);
