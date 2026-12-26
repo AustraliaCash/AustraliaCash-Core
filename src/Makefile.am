@@ -127,6 +127,7 @@ BITCOIN_CORE_H = \
   base58.h \
   bech32.h \
   bip39.h \
+  bip39_english.h \
   bip324.h \
   blockencodings.h \
   blockfilter.h \
@@ -1056,7 +1057,7 @@ CLEANFILES += wallet/test/*.gcda wallet/test/*.gcno
 CLEANFILES += zmq/*.gcda zmq/*.gcno
 CLEANFILES += obj/build.h
 
-EXTRA_DIST = $(CTAES_DIST) crypto/utf8proc_LICENSE.md
+EXTRA_DIST = $(CTAES_DIST) crypto/utf8proc_LICENSE.md crypto/utf8proc_data.c
 
 
 config/bitcoin-config.h: config/stamp-h1
