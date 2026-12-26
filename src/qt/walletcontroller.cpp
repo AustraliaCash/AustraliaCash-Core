@@ -266,7 +266,7 @@ void CreateWalletActivity::createWallet()
             params.push_back(name);
             params.push_back(disable_private_keys);
             params.push_back(blank);
-            params.push_back(wallet_passphrase);
+            params.push_back(wallet_passphrase.empty() ? UniValue() : UniValue(wallet_passphrase));
             params.push_back(false); // avoid_reuse
             params.push_back(true);  // descriptors
             params.push_back(UniValue()); // load_on_startup: unchanged
