@@ -446,7 +446,13 @@ std::shared_ptr<CWallet> CreateWallet(WalletContext& context, const std::string&
             {
                 LOCK(wallet->cs_wallet);
                 if (wallet->IsWalletFlagSet(WALLET_FLAG_DESCRIPTORS)) {
-                    wallet->SetupDescriptorScriptPubKeyMans();
+                    if (bip39_seed) {
+                        CExtKey master_key;
+                        master_key.SetSeed(Span<const std::byte>{reinterpret_cast<const std::byte*>(bip39_seed->data()), bip39_seed->size()});
+                        wallet->SetupDescriptorScriptPubKeyMans(master_key, restore ? 1 : GetTime());
+                    } else {
+                        wallet->SetupDescriptorScriptPubKeyMans();
+                    }
                 } else {
                     for (auto spk_man : wallet->GetActiveScriptPubKeyMans()) {
                         if (!spk_man->SetupGeneration()) {
