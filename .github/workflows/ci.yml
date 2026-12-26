@@ -12,6 +12,7 @@ on:
     branches:
       - main
       - dev
+      - dev4
   push:
     branches:
       - main
