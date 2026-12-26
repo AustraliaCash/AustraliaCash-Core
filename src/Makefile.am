@@ -126,6 +126,7 @@ BITCOIN_CORE_H = \
   banman.h \
   base58.h \
   bech32.h \
+  bip39.h \
   bip324.h \
   blockencodings.h \
   blockfilter.h \
@@ -569,7 +570,9 @@ crypto_libbitcoin_crypto_base_la_SOURCES = \
   crypto/hmac_sha256.cpp \
   crypto/hmac_sha256.h \
   crypto/hmac_sha512.cpp \
+  crypto/utf8proc.c \
   crypto/hmac_sha512.h \
+  crypto/utf8proc.h \
   crypto/poly1305.h \
   crypto/poly1305.cpp \
   crypto/muhash.h \
@@ -678,6 +681,7 @@ libbitcoin_common_a_SOURCES = \
   addresstype.cpp \
   auxpow.cpp \
   base58.cpp \
+  bip39.cpp \
   bech32.cpp \
   chainparams.cpp \
   coins.cpp \
@@ -1052,7 +1056,7 @@ CLEANFILES += wallet/test/*.gcda wallet/test/*.gcno
 CLEANFILES += zmq/*.gcda zmq/*.gcno
 CLEANFILES += obj/build.h
 
-EXTRA_DIST = $(CTAES_DIST)
+EXTRA_DIST = $(CTAES_DIST) crypto/utf8proc_LICENSE.md
 
 
 config/bitcoin-config.h: config/stamp-h1
