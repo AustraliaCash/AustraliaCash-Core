@@ -18,6 +18,7 @@
 #include <util/threadnames.h>
 #include <util/translation.h>
 #include <wallet/wallet.h>
+#include <univalue.h>
 
 #include <algorithm>
 #include <chrono>
@@ -241,34 +242,59 @@ void CreateWalletActivity::askPassphrase()
 
 void CreateWalletActivity::createWallet()
 {
+    const std::string name = m_create_wallet_dialog->walletName().toStdString();
+    const bool restoring = m_create_wallet_dialog->isMnemonicRecovery();
+    const std::string mnemonic = m_create_wallet_dialog->mnemonic().toStdString();
+    const std::string mnemonic_passphrase = m_create_wallet_dialog->mnemonicPassphrase().toStdString();
+    if (restoring && mnemonic.empty()) {
+        QMessageBox::critical(m_parent_widget, tr("Recovery phrase required"), tr("Enter your BIP39 recovery phrase."));
+        return;
+    }
+
     showProgressDialog(
-        //: Title of window indicating the progress of creation of a new wallet.
-        tr("Create Wallet"),
-        /*: Descriptive text of the create wallet progress window which indicates
-            to the user which wallet is currently being created. */
-        tr("Creating Wallet <b>%1</b>…").arg(m_create_wallet_dialog->walletName().toHtmlEscaped()));
+        restoring ? tr("Restore Wallet") : tr("Create Wallet"),
+        (restoring ? tr("Restoring Wallet <b>%1</b>…") : tr("Creating Wallet <b>%1</b>…")).arg(QString::fromStdString(name).toHtmlEscaped()));
 
-    std::string name = m_create_wallet_dialog->walletName().toStdString();
-    uint64_t flags = 0;
-    // Enable descriptors by default.
-    flags |= WALLET_FLAG_DESCRIPTORS;
-    if (m_create_wallet_dialog->isDisablePrivateKeysChecked()) {
-        flags |= WALLET_FLAG_DISABLE_PRIVATE_KEYS;
-    }
-    if (m_create_wallet_dialog->isMakeBlankWalletChecked()) {
-        flags |= WALLET_FLAG_BLANK_WALLET;
-    }
-    if (m_create_wallet_dialog->isExternalSignerChecked()) {
-        flags |= WALLET_FLAG_EXTERNAL_SIGNER;
-    }
+    const bool disable_private_keys = m_create_wallet_dialog->isDisablePrivateKeysChecked();
+    const bool blank = m_create_wallet_dialog->isMakeBlankWalletChecked();
+    const bool external_signer = m_create_wallet_dialog->isExternalSignerChecked();
+    const std::string wallet_passphrase{m_passphrase.begin(), m_passphrase.end()};
 
-    QTimer::singleShot(500ms, worker(), [this, name, flags] {
-        auto wallet{node().walletLoader().createWallet(name, m_passphrase, flags, m_warning_message)};
+    QTimer::singleShot(500ms, worker(), [this, name, restoring, mnemonic, mnemonic_passphrase, disable_private_keys, blank, external_signer, wallet_passphrase] {
+        try {
+            UniValue params(UniValue::VARR);
+            params.push_back(name);
+            params.push_back(disable_private_keys);
+            params.push_back(blank);
+            params.push_back(wallet_passphrase);
+            params.push_back(false); // avoid_reuse
+            params.push_back(true);  // descriptors
+            params.push_back(UniValue()); // load_on_startup: unchanged
+            params.push_back(external_signer);
+            params.push_back(restoring ? UniValue(mnemonic) : UniValue());
+            params.push_back(mnemonic_passphrase);
 
-        if (wallet) {
-            m_wallet_model = m_wallet_controller->getOrCreateWallet(std::move(*wallet));
-        } else {
-            m_error_message = util::ErrorString(wallet);
+            UniValue result = node().executeRpc("createwallet", params, "");
+            if (restoring) {
+                m_mnemonic.clear();
+            } else if (result.exists("mnemonic")) {
+                m_mnemonic = result["mnemonic"].get_str();
+            }
+
+            for (auto& wallet : node().walletLoader().getWallets()) {
+                if (wallet->getWalletName() == name) {
+                    m_wallet_model = m_wallet_controller->getOrCreateWallet(std::move(wallet));
+                    break;
+                }
+            }
+            if (!m_wallet_model) {
+                m_error_message = Untranslated("Wallet was created by the createwallet RPC but could not be attached to the GUI.");
+            }
+        } catch (const UniValue& error) {
+            const UniValue& message = error["message"];
+            m_error_message = Untranslated(message.isStr() ? message.get_str() : error.write());
+        } catch (const std::exception& error) {
+            m_error_message = Untranslated(error.what());
         }
 
         QTimer::singleShot(500ms, this, &CreateWalletActivity::finish);
@@ -278,9 +304,25 @@ void CreateWalletActivity::createWallet()
 void CreateWalletActivity::finish()
 {
     if (!m_error_message.empty()) {
-        QMessageBox::critical(m_parent_widget, tr("Create wallet failed"), QString::fromStdString(m_error_message.translated));
+        QMessageBox::critical(m_parent_widget, tr("Create or restore wallet failed"), QString::fromStdString(m_error_message.translated));
+    } else if (!m_mnemonic.empty()) {
+        QMessageBox phrase_box(m_parent_widget);
+        phrase_box.setWindowTitle(tr("Your AustraliaCash recovery phrase"));
+        phrase_box.setIcon(QMessageBox::Warning);
+        phrase_box.setText(tr("Write down these 12 words and keep them somewhere safe and offline. Anyone with this phrase can access your wallet. It will not be shown again."));
+        phrase_box.setInformativeText(QString::fromStdString(m_mnemonic));
+        phrase_box.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+        QPushButton* saved_button = phrase_box.addButton(tr("I have saved my recovery phrase"), QMessageBox::AcceptRole);
+        phrase_box.addButton(QMessageBox::Close);
+        phrase_box.exec();
+        const bool acknowledged = phrase_box.clickedButton() == saved_button;
+        std::fill(m_mnemonic.begin(), m_mnemonic.end(), '\\0');
+        m_mnemonic.clear();
+        if (!acknowledged) {
+            QMessageBox::warning(m_parent_widget, tr("Recovery phrase not confirmed"), tr("The wallet has been created, but you have not confirmed that the recovery phrase was saved. Make a secure backup before receiving funds."));
+        }
     } else if (!m_warning_message.empty()) {
-        QMessageBox::warning(m_parent_widget, tr("Create wallet warning"), QString::fromStdString(Join(m_warning_message, Untranslated("\n")).translated));
+        QMessageBox::warning(m_parent_widget, tr("Create wallet warning"), QString::fromStdString(Join(m_warning_message, Untranslated("\\n")).translated));
     }
 
     if (m_wallet_model) Q_EMIT created(m_wallet_model);
