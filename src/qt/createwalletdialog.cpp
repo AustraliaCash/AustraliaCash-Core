@@ -29,7 +29,7 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     recovery_checkbox->setObjectName("mnemonic_recovery_checkbox");
     auto* recovery_phrase = new QPlainTextEdit(this);
     recovery_phrase->setObjectName("mnemonic_recovery_phrase");
-    recovery_phrase->setPlaceholderText(tr("Enter your 12-word recovery phrase"));
+    recovery_phrase->setPlaceholderText(tr("Enter your BIP39 recovery phrase (12–24 words)"));
     recovery_phrase->setMaximumHeight(75);
     recovery_phrase->setVisible(false);
     auto* mnemonic_passphrase_label = new QLabel(tr("BIP39 passphrase (optional)"), this);
@@ -43,7 +43,7 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     ui->verticalLayout->insertWidget(6, recovery_phrase);
     ui->verticalLayout->insertWidget(7, mnemonic_passphrase_label);
     ui->verticalLayout->insertWidget(8, mnemonic_passphrase);
-    connect(recovery_checkbox, &QCheckBox::toggled, this, [this, recovery_phrase, mnemonic_passphrase, mnemonic_passphrase_label](bool checked) {
+    connect(recovery_checkbox, &QCheckBox::toggled, this, [this, recovery_phrase](bool checked) {
         recovery_phrase->setVisible(checked);
         ui->encrypt_wallet_checkbox->setEnabled(true);
         ui->disable_privkeys_checkbox->setEnabled(!checked);
