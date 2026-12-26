@@ -436,10 +436,11 @@ static RPCHelpMan createwallet()
         // New descriptor wallets use a standard 128-bit BIP39 entropy value (12 words).
         std::array<unsigned char, 16> entropy{};
         GetStrongRandBytes(entropy);
-        const std::vector<unsigned char> entropy_bytes(entropy.begin(), entropy.end());
+        std::vector<unsigned char> entropy_bytes(entropy.begin(), entropy.end());
         std::string mnemonic;
         const bool encoded = BIP39EntropyToMnemonic(entropy_bytes, mnemonic);
         memory_cleanse(entropy.data(), entropy.size());
+        if (!entropy_bytes.empty()) memory_cleanse(entropy_bytes.data(), entropy_bytes.size());
         if (!encoded) {
             throw JSONRPCError(RPC_WALLET_ERROR, "Unable to generate BIP39 recovery phrase");
         }
