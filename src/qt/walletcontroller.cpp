@@ -329,7 +329,8 @@ void CreateWalletActivity::finish()
         if (!acknowledged) {
             QMessageBox::warning(m_parent_widget, tr("Recovery phrase not confirmed"), tr("The wallet has been created, but you have not confirmed that the recovery phrase was saved. Make a secure backup before receiving funds."));
         }
-    } else if (!m_warning_message.empty()) {
+    }
+    if (!m_warning_message.empty()) {
         QMessageBox::warning(m_parent_widget, tr("Create wallet warning"), QString::fromStdString(Join(m_warning_message, Untranslated("\\n")).translated));
     }
 
