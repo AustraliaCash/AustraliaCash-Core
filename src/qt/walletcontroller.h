@@ -133,6 +133,7 @@ private:
     void finish();
 
     SecureString m_passphrase;
+    std::string m_mnemonic;
     CreateWalletDialog* m_create_wallet_dialog{nullptr};
     AskPassphraseDialog* m_passphrase_dialog{nullptr};
 };
