@@ -176,6 +176,18 @@ class CreateWalletTest(AustraliaCashTestFramework):
         assert_raises_rpc_error(-4, 'Passphrase provided but private keys are disabled. A passphrase is only used to encrypt private keys, so cannot be used for wallets with private keys disabled.', self.nodes[0].createwallet, wallet_name='w9', disable_private_keys=True, passphrase='thisisapassphrase')
 
         if self.options.descriptors:
+            self.log.info("Test BIP39 default phrase generation.")
+            generated = node.createwallet(wallet_name="bip39_generated", mnemonic_passphrase="TREZOR")
+            generated_mnemonic = generated["mnemonic"]
+            assert_equal(len(generated_mnemonic.split()), 12)
+            assert_equal(generated["mnemonic_passphrase_required"], True)
+            generated_wallet = node.get_wallet_rpc("bip39_generated")
+            generated_address = generated_wallet.getnewaddress()
+            node.createwallet(wallet_name="bip39_generated_restore", mnemonic=generated_mnemonic,
+                              mnemonic_passphrase="TREZOR")
+            generated_restore = node.get_wallet_rpc("bip39_generated_restore")
+            assert_equal(generated_restore.getnewaddress(), generated_address)
+
             self.log.info("Test BIP39 mnemonic wallet creation and recovery.")
             mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
             assert_raises_rpc_error(-8, "Invalid BIP39 mnemonic or checksum",
@@ -205,9 +217,9 @@ class CreateWalletTest(AustraliaCashTestFramework):
             with WalletUnlock(bip39_encrypted_restore, "wallet-secret"):
                 assert_equal(bip39_encrypted_restore.getnewaddress(), encrypted_address)
 
-            assert_raises_rpc_error(-8, "mnemonic_passphrase requires a mnemonic",
+            assert_raises_rpc_error(-8, "mnemonic_passphrase requires a mnemonic or a new descriptor wallet with private keys enabled",
                 node.createwallet, wallet_name="bip39_passphrase_without_mnemonic",
-                mnemonic_passphrase="TREZOR")
+                blank=True, mnemonic_passphrase="TREZOR")
 
         if self.is_bdb_compiled():
             self.log.info("Test legacy wallet deprecation")
