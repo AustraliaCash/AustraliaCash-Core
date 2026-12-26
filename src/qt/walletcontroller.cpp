@@ -324,14 +324,14 @@ void CreateWalletActivity::finish()
         phrase_box.addButton(QMessageBox::Close);
         phrase_box.exec();
         const bool acknowledged = phrase_box.clickedButton() == saved_button;
-        std::fill(m_mnemonic.begin(), m_mnemonic.end(), '\\0');
+        std::fill(m_mnemonic.begin(), m_mnemonic.end(), '\0');
         m_mnemonic.clear();
         if (!acknowledged) {
             QMessageBox::warning(m_parent_widget, tr("Recovery phrase not confirmed"), tr("The wallet has been created, but you have not confirmed that the recovery phrase was saved. Make a secure backup before receiving funds."));
         }
     }
     if (!m_warning_message.empty()) {
-        QMessageBox::warning(m_parent_widget, tr("Create wallet warning"), QString::fromStdString(Join(m_warning_message, Untranslated("\\n")).translated));
+        QMessageBox::warning(m_parent_widget, tr("Create wallet warning"), QString::fromStdString(Join(m_warning_message, Untranslated("\n")).translated));
     }
 
     if (m_wallet_model) Q_EMIT created(m_wallet_model);
