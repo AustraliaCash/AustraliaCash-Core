@@ -13,6 +13,9 @@
 #include <wallet/rpc/wallet.h>
 #include <wallet/rpc/util.h>
 #include <wallet/wallet.h>
+#include <bip39.h>
+#include <support/cleanse.h>
+#include <random.h>
 #include <wallet/walletutil.h>
 
 #include <optional>
@@ -346,11 +349,15 @@ static RPCHelpMan createwallet()
                                                                        " support for creating and opening legacy wallets will be removed in the future."},
             {"load_on_startup", RPCArg::Type::BOOL, RPCArg::Optional::OMITTED, "Save wallet name to persistent settings and load on startup. True to add wallet to startup list, false to remove, null to leave unchanged."},
             {"external_signer", RPCArg::Type::BOOL, RPCArg::Default{false}, "Use an external signer such as a hardware wallet. Requires -signer to be configured. Wallet creation will fail if keys cannot be fetched. Requires disable_private_keys and descriptors set to true."},
+            {"mnemonic", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "Optional BIP39 recovery phrase. When provided, creates a descriptor wallet from the phrase and rescans the full available chain."},
+            {"mnemonic_passphrase", RPCArg::Type::STR, RPCArg::Default{""}, "Optional BIP39 passphrase used only for seed derivation; distinct from the wallet encryption passphrase."},
         },
         RPCResult{
             RPCResult::Type::OBJ, "", "",
             {
                 {RPCResult::Type::STR, "name", "The wallet name if created successfully. If the wallet was created using a full path, the wallet_name will be the full path."},
+                {RPCResult::Type::STR, "mnemonic", /*optional=*/true, "The new wallet's BIP39 recovery phrase. Returned only once at creation."},
+                {RPCResult::Type::BOOL, "mnemonic_passphrase_required", /*optional=*/true, "Whether the supplied BIP39 passphrase is required for recovery."},
                 {RPCResult::Type::ARR, "warnings", /*optional=*/true, "Warning messages, if any, related to creating and loading the wallet.",
                 {
                     {RPCResult::Type::STR, "", ""},
@@ -413,22 +420,82 @@ static RPCHelpMan createwallet()
     }
 #endif
 
+    std::optional<std::array<unsigned char, 64>> bip39_seed;
+    std::optional<std::string> generated_mnemonic;
+    const bool restoring = !request.params[8].isNull();
+    const std::string mnemonic_passphrase = request.params[9].isNull() ? "" : request.params[9].get_str();
+    if (restoring && (!(flags & WALLET_FLAG_DESCRIPTORS) || (flags & (WALLET_FLAG_DISABLE_PRIVATE_KEYS | WALLET_FLAG_BLANK_WALLET | WALLET_FLAG_EXTERNAL_SIGNER)))) {
+        throw JSONRPCError(RPC_INVALID_PARAMETER, "BIP39 recovery requires a non-blank descriptor wallet with private keys enabled and no external signer");
+    }
+    if (!restoring && (flags & WALLET_FLAG_DESCRIPTORS) && !(flags & (WALLET_FLAG_DISABLE_PRIVATE_KEYS | WALLET_FLAG_BLANK_WALLET | WALLET_FLAG_EXTERNAL_SIGNER))) {
+        // New descriptor wallets use a standard 128-bit BIP39 entropy value (12 words).
+        std::array<unsigned char, 16> entropy{};
+        GetStrongRandBytes(entropy);
+        std::vector<unsigned char> entropy_bytes(entropy.begin(), entropy.end());
+        std::string mnemonic;
+        const bool encoded = BIP39EntropyToMnemonic(entropy_bytes, mnemonic);
+        memory_cleanse(entropy.data(), entropy.size());
+        if (!entropy_bytes.empty()) memory_cleanse(entropy_bytes.data(), entropy_bytes.size());
+        if (!encoded) {
+            throw JSONRPCError(RPC_WALLET_ERROR, "Unable to generate BIP39 recovery phrase");
+        }
+        std::array<unsigned char, 64> derived_seed{};
+        if (!BIP39MnemonicToSeed(mnemonic, mnemonic_passphrase, derived_seed)) {
+            memory_cleanse(derived_seed.data(), derived_seed.size());
+            throw JSONRPCError(RPC_WALLET_ERROR, "Unable to derive BIP39 wallet seed");
+        }
+        bip39_seed = derived_seed;
+        generated_mnemonic = std::move(mnemonic);
+        memory_cleanse(derived_seed.data(), derived_seed.size());
+    } else if (restoring) {
+        std::array<unsigned char, 64> derived_seed{};
+        const std::string mnemonic = request.params[8].get_str();
+        if (!BIP39MnemonicToSeed(mnemonic, mnemonic_passphrase, derived_seed)) {
+            memory_cleanse(derived_seed.data(), derived_seed.size());
+            throw JSONRPCError(RPC_INVALID_PARAMETER, "Invalid BIP39 mnemonic or checksum");
+        }
+        bip39_seed = derived_seed;
+        memory_cleanse(derived_seed.data(), derived_seed.size());
+    } else if (!mnemonic_passphrase.empty()) {
+        throw JSONRPCError(RPC_INVALID_PARAMETER, "mnemonic_passphrase requires a mnemonic or a new descriptor wallet with private keys enabled");
+    }
+
     DatabaseOptions options;
     DatabaseStatus status;
     ReadDatabaseArgs(*context.args, options);
+    if (restoring && context.chain->havePruned()) {
+        throw JSONRPCError(RPC_WALLET_ERROR, "BIP39 recovery currently requires an unpruned blockchain to rescan the full history");
+    }
     options.require_create = true;
     options.create_flags = flags;
     options.create_passphrase = passphrase;
     bilingual_str error;
     std::optional<bool> load_on_start = request.params[6].isNull() ? std::nullopt : std::optional<bool>(request.params[6].get_bool());
-    const std::shared_ptr<CWallet> wallet = CreateWallet(context, request.params[0].get_str(), load_on_start, options, status, error, warnings);
+    const std::shared_ptr<CWallet> wallet = CreateWallet(context, request.params[0].get_str(), load_on_start, options, status, error, warnings, bip39_seed, restoring);
+    if (bip39_seed) memory_cleanse(bip39_seed->data(), bip39_seed->size());
     if (!wallet) {
         RPCErrorCode code = status == DatabaseStatus::FAILED_ENCRYPT ? RPC_WALLET_ENCRYPTION_FAILED : RPC_WALLET_ERROR;
         throw JSONRPCError(code, error.original);
     }
 
+    if (restoring) {
+        WalletRescanReserver reserver(*wallet);
+        if (!reserver.reserve()) {
+            throw JSONRPCError(RPC_WALLET_ERROR, "Wallet created, but another rescan is already in progress");
+        }
+        const int64_t scanned_time = wallet->RescanFromTime(0, reserver, true);
+        if (wallet->IsAbortingRescan() || scanned_time > 0) {
+            throw JSONRPCError(RPC_WALLET_ERROR, "Wallet created from the mnemonic, but the blockchain rescan did not complete. Check wallet scanning status and rescan again.");
+        }
+    }
+
     UniValue obj(UniValue::VOBJ);
     obj.pushKV("name", wallet->GetName());
+    if (generated_mnemonic) {
+        obj.pushKV("mnemonic", *generated_mnemonic);
+        obj.pushKV("mnemonic_passphrase_required", !mnemonic_passphrase.empty());
+        warnings.emplace_back(Untranslated("Write down the BIP39 recovery phrase and keep it offline. It will not be shown again."));
+    }
     PushWarnings(warnings, obj);
 
     return obj;

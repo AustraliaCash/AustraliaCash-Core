@@ -7,6 +7,8 @@
 
 #include <QDialog>
 
+#include <QString>
+
 #include <memory>
 
 namespace interfaces {
@@ -36,6 +38,9 @@ public:
     bool isDisablePrivateKeysChecked() const;
     bool isMakeBlankWalletChecked() const;
     bool isExternalSignerChecked() const;
+    bool isMnemonicRecovery() const;
+    QString mnemonic() const;
+    QString mnemonicPassphrase() const;
 
 private:
     Ui::CreateWalletDialog *ui;

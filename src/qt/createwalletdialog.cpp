@@ -13,19 +13,65 @@
 #include <qt/guiutil.h>
 
 #include <QPushButton>
+#include <QCheckBox>
+#include <QLabel>
+#include <QLineEdit>
+#include <QPlainTextEdit>
+#include <QVBoxLayout>
 
 CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     QDialog(parent, GUIUtil::dialog_flags),
     ui(new Ui::CreateWalletDialog)
 {
     ui->setupUi(this);
+
+    auto* recovery_checkbox = new QCheckBox(tr("Restore from a BIP39 recovery phrase"), this);
+    recovery_checkbox->setObjectName("mnemonic_recovery_checkbox");
+    auto* recovery_phrase = new QPlainTextEdit(this);
+    recovery_phrase->setObjectName("mnemonic_recovery_phrase");
+    recovery_phrase->setPlaceholderText(tr("Enter your BIP39 recovery phrase (12–24 words)"));
+    recovery_phrase->setMaximumHeight(75);
+    recovery_phrase->setVisible(false);
+    auto* mnemonic_passphrase_label = new QLabel(tr("BIP39 passphrase (optional)"), this);
+    auto* mnemonic_passphrase = new QLineEdit(this);
+    mnemonic_passphrase->setObjectName("mnemonic_passphrase");
+    mnemonic_passphrase->setEchoMode(QLineEdit::Password);
+    mnemonic_passphrase->setPlaceholderText(tr("Separate from wallet encryption"));
+    mnemonic_passphrase->setVisible(true);
+    mnemonic_passphrase_label->setVisible(true);
+    ui->verticalLayout->insertWidget(5, recovery_checkbox);
+    ui->verticalLayout->insertWidget(6, recovery_phrase);
+    ui->verticalLayout->insertWidget(7, mnemonic_passphrase_label);
+    ui->verticalLayout->insertWidget(8, mnemonic_passphrase);
+    connect(recovery_checkbox, &QCheckBox::toggled, this, [this, recovery_phrase](bool checked) {
+        recovery_phrase->setVisible(checked);
+        ui->buttonBox->button(QDialogButtonBox::Ok)->setText(checked ? tr("Restore") : tr("Create"));
+        ui->encrypt_wallet_checkbox->setEnabled(true);
+        ui->disable_privkeys_checkbox->setEnabled(!checked);
+        ui->blank_wallet_checkbox->setEnabled(!checked);
+        ui->external_signer_checkbox->setEnabled(!checked && m_has_signers);
+        if (checked) {
+            ui->disable_privkeys_checkbox->setChecked(false);
+            ui->blank_wallet_checkbox->setChecked(false);
+            ui->external_signer_checkbox->setChecked(false);
+        }
+        adjustSize();
+    });
+
+    auto update_create_enabled = [this, recovery_checkbox, recovery_phrase] {
+        const bool phrase_ok = !recovery_checkbox->isChecked() || !recovery_phrase->toPlainText().trimmed().isEmpty();
+        ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!ui->wallet_name_line_edit->text().trimmed().isEmpty() && phrase_ok);
+    };
+    connect(ui->wallet_name_line_edit, &QLineEdit::textChanged, this, [update_create_enabled](const QString&) { update_create_enabled(); });
+    connect(recovery_phrase, &QPlainTextEdit::textChanged, this, update_create_enabled);
+    connect(recovery_checkbox, &QCheckBox::toggled, this, [update_create_enabled](bool) { update_create_enabled(); });
+
+
     ui->buttonBox->button(QDialogButtonBox::Ok)->setText(tr("Create"));
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
     ui->wallet_name_line_edit->setFocus(Qt::ActiveWindowFocusReason);
 
-    connect(ui->wallet_name_line_edit, &QLineEdit::textEdited, [this](const QString& text) {
-        ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!text.isEmpty());
-    });
+    connect(ui->wallet_name_line_edit, &QLineEdit::textEdited, [update_create_enabled](const QString&) { update_create_enabled(); });
 
     connect(ui->encrypt_wallet_checkbox, &QCheckBox::toggled, [this](bool checked) {
         // Disable the disable_privkeys_checkbox and external_signer_checkbox when isEncryptWalletChecked is
@@ -143,4 +189,19 @@ bool CreateWalletDialog::isMakeBlankWalletChecked() const
 bool CreateWalletDialog::isExternalSignerChecked() const
 {
     return ui->external_signer_checkbox->isChecked();
+}
+
+bool CreateWalletDialog::isMnemonicRecovery() const
+{
+    return findChild<QCheckBox*>("mnemonic_recovery_checkbox")->isChecked();
+}
+
+QString CreateWalletDialog::mnemonic() const
+{
+    return findChild<QPlainTextEdit*>("mnemonic_recovery_phrase")->toPlainText().trimmed();
+}
+
+QString CreateWalletDialog::mnemonicPassphrase() const
+{
+    return findChild<QLineEdit*>("mnemonic_passphrase")->text();
 }
