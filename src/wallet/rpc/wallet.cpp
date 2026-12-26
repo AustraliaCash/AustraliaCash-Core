@@ -496,6 +496,10 @@ static RPCHelpMan createwallet()
 
     UniValue obj(UniValue::VOBJ);
     obj.pushKV("name", wallet->GetName());
+    if (generated_mnemonic) {
+        obj.pushKV("mnemonic", *generated_mnemonic);
+        obj.pushKV("mnemonic_passphrase_required", !mnemonic_passphrase.empty());
+    }
     PushWarnings(warnings, obj);
 
     return obj;
