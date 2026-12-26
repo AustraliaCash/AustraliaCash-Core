@@ -117,26 +117,26 @@ public:
         consensus.CSVHeight = 48384;
         consensus.SegwitHeight = 48384; // segwit activation height
         consensus.MinBIP9WarningHeight = 56448; // segwit activation height + miner confirmation window
-        consensus.nNewPowDiffHeight = 919998;
+        consensus.nNewPowDiffHeight = 719998;
         consensus.powLimit = uint256S("00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"); //0x00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
         consensus.nPowAveragingWindow = 17;
         assert(maxUint/UintToArith256(consensus.powLimit) >= consensus.nPowAveragingWindow);
-        consensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60; // 4 hours
-        consensus.nPowTargetSpacing = 2.5 * 60; // 1 min
-        consensus.nLegacyBlocksBefore = 920000;
+        consensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60; // 12 hours
+        consensus.nPowTargetSpacing = 2.5 * 60; // 2.5 min
+        consensus.nLegacyBlocksBefore = 720000;
         consensus.fPowAllowMinDifficultyBlocks = false;
         consensus.fPowNoRetargeting = false;
         consensus.fStrictChainId = true;
         consensus.nAuxpowChainId = 1986;
         assert(consensus.nAuxpowChainId == CPureBlockHeader::CHAINID);
-        consensus.nAuxpowStartHeight = 920000;
+        consensus.nAuxpowStartHeight = 720000;
         consensus.nBlockAfterAuxpowRewardThreshold = 1000;
         consensus.nPowAllowMinDifficultyBlocksAfterHeight = std::nullopt;
         consensus.nPostBlossomPowTargetSpacing = Consensus::POW_TARGET_SPACING;
 
         consensus.nPowMaxAdjustDown = 32; // 32% adjustment down
         consensus.nPowMaxAdjustUp = 16; // 16% adjustment up
-        
+
         consensus.nRuleChangeActivationThreshold = 6048; // 95% of 10,080
         consensus.nMinerConfirmationWindow = 8064; // 60 * 24 * 7 = 10,080 blocks, or one week
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
