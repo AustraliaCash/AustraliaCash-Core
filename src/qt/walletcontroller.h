@@ -134,6 +134,7 @@ private:
 
     SecureString m_passphrase;
     std::string m_mnemonic;
+    bool m_mnemonic_passphrase_required{false};
     CreateWalletDialog* m_create_wallet_dialog{nullptr};
     AskPassphraseDialog* m_passphrase_dialog{nullptr};
 };
