@@ -175,6 +175,40 @@ class CreateWalletTest(AustraliaCashTestFramework):
         self.log.info('Using a passphrase with private keys disabled returns error')
         assert_raises_rpc_error(-4, 'Passphrase provided but private keys are disabled. A passphrase is only used to encrypt private keys, so cannot be used for wallets with private keys disabled.', self.nodes[0].createwallet, wallet_name='w9', disable_private_keys=True, passphrase='thisisapassphrase')
 
+        if self.options.descriptors:
+            self.log.info("Test BIP39 mnemonic wallet creation and recovery.")
+            mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+            assert_raises_rpc_error(-8, "Invalid BIP39 mnemonic or checksum",
+                node.createwallet, wallet_name="bip39_invalid",
+                mnemonic="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon")
+
+            node.createwallet(wallet_name="bip39_source", mnemonic=mnemonic)
+            bip39_source = node.get_wallet_rpc("bip39_source")
+            bip39_address = bip39_source.getnewaddress()
+            self.generate(node, 101, bip39_address)
+            source_balance = bip39_source.getbalance()
+            assert source_balance > 0
+
+            node.createwallet(wallet_name="bip39_restore", mnemonic=mnemonic)
+            bip39_restore = node.get_wallet_rpc("bip39_restore")
+            assert_equal(bip39_restore.getnewaddress(), bip39_address)
+            assert_equal(bip39_restore.getbalance(), source_balance)
+
+            node.createwallet(wallet_name="bip39_encrypted", mnemonic=mnemonic,
+                              mnemonic_passphrase="TREZOR", passphrase="wallet-secret")
+            bip39_encrypted = node.get_wallet_rpc("bip39_encrypted")
+            with WalletUnlock(bip39_encrypted, "wallet-secret"):
+                encrypted_address = bip39_encrypted.getnewaddress()
+            node.createwallet(wallet_name="bip39_encrypted_restore", mnemonic=mnemonic,
+                              mnemonic_passphrase="TREZOR", passphrase="wallet-secret")
+            bip39_encrypted_restore = node.get_wallet_rpc("bip39_encrypted_restore")
+            with WalletUnlock(bip39_encrypted_restore, "wallet-secret"):
+                assert_equal(bip39_encrypted_restore.getnewaddress(), encrypted_address)
+
+            assert_raises_rpc_error(-8, "mnemonic_passphrase requires a mnemonic",
+                node.createwallet, wallet_name="bip39_passphrase_without_mnemonic",
+                mnemonic_passphrase="TREZOR")
+
         if self.is_bdb_compiled():
             self.log.info("Test legacy wallet deprecation")
             result = self.nodes[0].createwallet(wallet_name="legacy_w0", descriptors=False, passphrase=None)
