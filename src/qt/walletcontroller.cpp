@@ -25,6 +25,7 @@
 
 #include <QApplication>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QMetaObject>
 #include <QMutexLocker>
 #include <QThread>
