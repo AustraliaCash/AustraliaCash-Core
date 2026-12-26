@@ -279,6 +279,7 @@ void CreateWalletActivity::createWallet()
                 m_mnemonic.clear();
             } else if (result.exists("mnemonic")) {
                 m_mnemonic = result["mnemonic"].get_str();
+                m_mnemonic_passphrase_required = result.exists("mnemonic_passphrase_required") && result["mnemonic_passphrase_required"].get_bool();
             }
 
             for (auto& wallet : node().walletLoader().getWallets()) {
@@ -309,7 +310,9 @@ void CreateWalletActivity::finish()
         QMessageBox phrase_box(m_parent_widget);
         phrase_box.setWindowTitle(tr("Your AustraliaCash recovery phrase"));
         phrase_box.setIcon(QMessageBox::Warning);
-        phrase_box.setText(tr("Write down these 12 words and keep them somewhere safe and offline. Anyone with this phrase can access your wallet. It will not be shown again."));
+        phrase_box.setText(m_mnemonic_passphrase_required
+            ? tr("Write down these 12 words and keep them somewhere safe and offline. Anyone with this phrase can access your wallet. It will not be shown again. Your BIP39 passphrase is also required to recover this wallet; it is separate from the wallet encryption passphrase.")
+            : tr("Write down these 12 words and keep them somewhere safe and offline. Anyone with this phrase can access your wallet. It will not be shown again."));
         phrase_box.setInformativeText(QString::fromStdString(m_mnemonic));
         phrase_box.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
         QPushButton* saved_button = phrase_box.addButton(tr("I have saved my recovery phrase"), QMessageBox::AcceptRole);
