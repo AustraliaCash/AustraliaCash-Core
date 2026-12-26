@@ -57,6 +57,15 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
         adjustSize();
     });
 
+    auto update_create_enabled = [this, recovery_checkbox, recovery_phrase] {
+        const bool phrase_ok = !recovery_checkbox->isChecked() || !recovery_phrase->toPlainText().trimmed().isEmpty();
+        ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!ui->wallet_name_line_edit->text().trimmed().isEmpty() && phrase_ok);
+    };
+    connect(ui->wallet_name_line_edit, &QLineEdit::textChanged, this, [update_create_enabled](const QString&) { update_create_enabled(); });
+    connect(recovery_phrase, &QPlainTextEdit::textChanged, this, update_create_enabled);
+    connect(recovery_checkbox, &QCheckBox::toggled, this, [update_create_enabled](bool) { update_create_enabled(); });
+
+
     ui->buttonBox->button(QDialogButtonBox::Ok)->setText(tr("Create"));
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
     ui->wallet_name_line_edit->setFocus(Qt::ActiveWindowFocusReason);
