@@ -11,13 +11,11 @@ on:
   pull_request:
     branches:
       - main
-      - dev
-      - dev4
+      - 'dev*'
   push:
     branches:
       - main
-      - dev
-      - dev4
+      - 'dev*'
 
 jobs:
   semgrep-ci:
