@@ -259,11 +259,6 @@ static RPCHelpMan loadwallet()
 
     UniValue obj(UniValue::VOBJ);
     obj.pushKV("name", wallet->GetName());
-    if (generated_mnemonic) {
-        obj.pushKV("mnemonic", *generated_mnemonic);
-        obj.pushKV("mnemonic_passphrase_required", !mnemonic_passphrase.empty());
-        warnings.emplace_back(Untranslated("Write down the BIP39 recovery phrase and keep it offline. It will not be shown again."));
-    }
     PushWarnings(warnings, obj);
 
     return obj;
@@ -499,6 +494,7 @@ static RPCHelpMan createwallet()
     if (generated_mnemonic) {
         obj.pushKV("mnemonic", *generated_mnemonic);
         obj.pushKV("mnemonic_passphrase_required", !mnemonic_passphrase.empty());
+        warnings.emplace_back(Untranslated("Write down the BIP39 recovery phrase and keep it offline. It will not be shown again."));
     }
     PushWarnings(warnings, obj);
 
