@@ -275,6 +275,11 @@ void CreateWalletActivity::createWallet()
             params.push_back(mnemonic_passphrase);
 
             UniValue result = node().executeRpc("createwallet", params, "");
+            if (result.exists("warnings") && result["warnings"].isArray()) {
+                for (const UniValue& warning : result["warnings"].getValues()) {
+                    if (warning.isStr()) m_warning_message.emplace_back(Untranslated(warning.get_str()));
+                }
+            }
             if (restoring) {
                 m_mnemonic.clear();
             } else if (result.exists("mnemonic")) {
