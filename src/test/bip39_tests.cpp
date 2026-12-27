@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -58,6 +59,40 @@ BOOST_AUTO_TEST_CASE(bip39_supports_24_word_mnemonics)
     std::vector<unsigned char> decoded;
     BOOST_CHECK(BIP39MnemonicToEntropy(mnemonic, decoded));
     BOOST_CHECK_EQUAL(HexStr(decoded), HexStr(entropy));
+}
+
+
+BOOST_AUTO_TEST_CASE(bip39_empty_passphrase_vector)
+{
+    const std::string mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
+    std::array<unsigned char, 64> seed{};
+    BOOST_REQUIRE(BIP39MnemonicToSeed(mnemonic, "", seed));
+    BOOST_CHECK_EQUAL(HexStr(seed), "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4");
+}
+
+BOOST_AUTO_TEST_CASE(bip39_random_entropy_roundtrip)
+{
+    // Deterministic pseudo-random inputs make this repeatable in CI.
+    uint64_t state = 0x9e3779b97f4a7c15ULL;
+    for (int test = 0; test < 10000; ++test) {
+        std::vector<unsigned char> entropy(16);
+        for (auto& byte : entropy) {
+            state ^= state >> 12;
+            state ^= state << 25;
+            state ^= state >> 27;
+            byte = static_cast<unsigned char>((state * 0x2545F4914F6CDD1DULL) >> 56);
+        }
+
+        std::string mnemonic;
+        BOOST_REQUIRE_MESSAGE(BIP39EntropyToMnemonic(entropy, mnemonic), "failed to encode entropy at iteration " << test);
+
+        std::vector<unsigned char> decoded;
+        BOOST_REQUIRE_MESSAGE(BIP39MnemonicToEntropy(mnemonic, decoded), "generated mnemonic failed checksum validation at iteration " << test << ": " << mnemonic);
+        BOOST_CHECK_MESSAGE(decoded == entropy, "entropy roundtrip mismatch at iteration " << test);
+
+        std::array<unsigned char, 64> seed{};
+        BOOST_REQUIRE_MESSAGE(BIP39MnemonicToSeed(mnemonic, "", seed), "seed derivation failed at iteration " << test << ": " << mnemonic);
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()
