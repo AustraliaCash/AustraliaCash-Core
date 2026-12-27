@@ -38,8 +38,8 @@ BOOST_AUTO_TEST_CASE(bip39_nfkd_passphrase_equivalence)
     const std::string mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
     std::array<unsigned char, 64> composed{};
     std::array<unsigned char, 64> decomposed{};
-    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "\\xc3\\xa9", composed));
-    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "e\\xcc\\x81", decomposed));
+    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "\xc3\xa9", composed));
+    BOOST_CHECK(BIP39MnemonicToSeed(mnemonic, "e\xcc\x81", decomposed));
     BOOST_CHECK(composed == decomposed);
 }
 
