@@ -163,7 +163,8 @@ jobs:
             autoconf \
             automake \
             libtool \
-            bsdmainutils
+            bsdmainutils \
+            wine64
 
       - name: Build Windows dependencies
         shell: bash
@@ -182,10 +183,18 @@ jobs:
 
           CONFIG_SITE="$PWD/depends/$HOST/share/config.site" \
           ./configure \
-            --prefix="$PWD/depends/$HOST" \
-            --disable-tests
+            --prefix="$PWD/depends/$HOST"
 
           make -j1
+
+      - name: Run BIP39 unit tests (Windows under Wine)
+        shell: bash
+        env:
+          WINEDEBUG: -all
+          WINEPATH: ${{ github.workspace }}/depends/x86_64-w64-mingw32/bin
+        run: |
+          set -euo pipefail
+          wine src/test/test_australiacash.exe --run_test=bip39_tests --log_level=test_suite
 
       - name: Package Windows binaries
         shell: bash
