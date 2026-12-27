@@ -5,6 +5,7 @@
 #include <boost/test/unit_test.hpp>
 
 #include <bip39.h>
+#include <random.h>
 #include <util/strencodings.h>
 
 #include <algorithm>
@@ -92,6 +93,25 @@ BOOST_AUTO_TEST_CASE(bip39_random_entropy_roundtrip)
 
         std::array<unsigned char, 64> seed{};
         BOOST_REQUIRE_MESSAGE(BIP39MnemonicToSeed(mnemonic, "", seed), "seed derivation failed at iteration " << test << ": " << mnemonic);
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE(bip39_strong_random_entropy_roundtrip)
+{
+    // Exercise the same operating-system-backed RNG used by createwallet.
+    // A generated mnemonic must always decode to the exact entropy supplied.
+    for (int test = 0; test < 10000; ++test) {
+        std::array<unsigned char, 16> random_entropy{};
+        GetStrongRandBytes(random_entropy);
+        const std::vector<unsigned char> entropy(random_entropy.begin(), random_entropy.end());
+
+        std::string mnemonic;
+        BOOST_REQUIRE_MESSAGE(BIP39EntropyToMnemonic(entropy, mnemonic), "failed to encode strong random entropy at iteration " << test);
+
+        std::vector<unsigned char> decoded;
+        BOOST_REQUIRE_MESSAGE(BIP39MnemonicToEntropy(mnemonic, decoded), "strong random mnemonic failed checksum validation at iteration " << test);
+        BOOST_CHECK_MESSAGE(std::equal(decoded.begin(), decoded.end(), entropy.begin(), entropy.end()), "strong random entropy roundtrip mismatch at iteration " << test);
     }
 }
 
