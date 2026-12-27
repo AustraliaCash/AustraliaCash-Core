@@ -36,6 +36,13 @@ struct CleanBuffer {
 
 bool NormalizeNFKD(const std::string& input, CleanString& output)
 {
+    // ASCII is already in NFKD. Avoid calling utf8proc for the English BIP39
+    // word list and the common empty passphrase.
+    if (std::all_of(input.begin(), input.end(), [](unsigned char c) { return c < 0x80; })) {
+        output.value = input;
+        return true;
+    }
+
     utf8proc_uint8_t* normalized{nullptr};
     const utf8proc_ssize_t length = utf8proc_map(
         reinterpret_cast<const utf8proc_uint8_t*>(input.data()),
