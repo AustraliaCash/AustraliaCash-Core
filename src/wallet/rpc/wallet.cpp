@@ -429,24 +429,41 @@ static RPCHelpMan createwallet()
     }
     if (!restoring && (flags & WALLET_FLAG_DESCRIPTORS) && !(flags & (WALLET_FLAG_DISABLE_PRIVATE_KEYS | WALLET_FLAG_BLANK_WALLET | WALLET_FLAG_EXTERNAL_SIGNER))) {
         // New descriptor wallets use a standard 128-bit BIP39 entropy value (12 words).
-        std::array<unsigned char, 16> entropy{};
-        GetStrongRandBytes(entropy);
-        std::vector<unsigned char> entropy_bytes(entropy.begin(), entropy.end());
-        std::string mnemonic;
-        const bool encoded = BIP39EntropyToMnemonic(entropy_bytes, mnemonic);
-        memory_cleanse(entropy.data(), entropy.size());
-        if (!entropy_bytes.empty()) memory_cleanse(entropy_bytes.data(), entropy_bytes.size());
-        if (!encoded) {
-            throw JSONRPCError(RPC_WALLET_ERROR, "Unable to generate BIP39 recovery phrase");
-        }
-        std::array<unsigned char, 64> derived_seed{};
-        if (!BIP39MnemonicToSeed(mnemonic, mnemonic_passphrase, derived_seed)) {
+        // Retry with fresh entropy if an internally generated phrase fails validation.
+        constexpr unsigned int BIP39_GENERATION_ATTEMPTS{4};
+        bool seed_derived{false};
+        for (unsigned int attempt = 1; attempt <= BIP39_GENERATION_ATTEMPTS; ++attempt) {
+            std::array<unsigned char, 16> entropy{};
+            GetStrongRandBytes(entropy);
+            std::vector<unsigned char> entropy_bytes(entropy.begin(), entropy.end());
+            std::string mnemonic;
+            const bool encoded = BIP39EntropyToMnemonic(entropy_bytes, mnemonic);
+            memory_cleanse(entropy.data(), entropy.size());
+            if (!entropy_bytes.empty()) memory_cleanse(entropy_bytes.data(), entropy_bytes.size());
+
+            if (!encoded) {
+                LogPrintf("BIP39: generated mnemonic encoding failed (attempt %u/%u)\\n", attempt, BIP39_GENERATION_ATTEMPTS);
+                continue;
+            }
+
+            std::array<unsigned char, 64> derived_seed{};
+            if (!BIP39MnemonicToSeed(mnemonic, mnemonic_passphrase, derived_seed)) {
+                LogPrintf("BIP39: generated mnemonic seed derivation failed (attempt %u/%u)\\n", attempt, BIP39_GENERATION_ATTEMPTS);
+                memory_cleanse(derived_seed.data(), derived_seed.size());
+                if (!mnemonic.empty()) memory_cleanse(mnemonic.data(), mnemonic.size());
+                continue;
+            }
+
+            LogPrintf("BIP39: generated mnemonic and derived seed successfully (attempt %u/%u)\\n", attempt, BIP39_GENERATION_ATTEMPTS);
+            bip39_seed = derived_seed;
+            generated_mnemonic = std::move(mnemonic);
             memory_cleanse(derived_seed.data(), derived_seed.size());
-            throw JSONRPCError(RPC_WALLET_ERROR, "Unable to derive BIP39 wallet seed");
+            seed_derived = true;
+            break;
         }
-        bip39_seed = derived_seed;
-        generated_mnemonic = std::move(mnemonic);
-        memory_cleanse(derived_seed.data(), derived_seed.size());
+        if (!seed_derived) {
+            throw JSONRPCError(RPC_WALLET_ERROR, "Unable to derive BIP39 wallet seed after 4 attempts; see debug.log for diagnostics");
+        }
     } else if (restoring) {
         std::array<unsigned char, 64> derived_seed{};
         const std::string mnemonic = request.params[8].get_str();
