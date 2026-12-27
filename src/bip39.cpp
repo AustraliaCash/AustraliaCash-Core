@@ -9,6 +9,7 @@
 #include <crypto/utf8proc.h>
 #include <support/allocators/secure.h>
 #include <support/cleanse.h>
+#include <logging.h>
 
 #include <algorithm>
 #include <array>
@@ -130,16 +131,25 @@ bool BIP39EntropyToMnemonic(const std::vector<unsigned char>& entropy, std::stri
 bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned char>& entropy)
 {
     CleanString normalized;
-    if (!NormalizeNFKD(mnemonic, normalized)) return false;
+    if (!NormalizeNFKD(mnemonic, normalized)) {
+        LogPrintf("BIP39: mnemonic NFKD normalization failed\\n");
+        return false;
+    }
     std::istringstream stream(normalized.value);
     std::vector<uint16_t> indices;
     std::string word;
     while (stream >> word) {
         uint16_t index;
-        if (!FindWord(word, index)) return false;
+        if (!FindWord(word, index)) {
+            LogPrintf("BIP39: mnemonic contains an unknown word at position %u\\n", static_cast<unsigned int>(indices.size() + 1));
+            return false;
+        }
         indices.push_back(index);
     }
-    if (!IsValidWordCount(indices.size())) return false;
+    if (!IsValidWordCount(indices.size())) {
+        LogPrintf("BIP39: invalid mnemonic word count: %u\\n", static_cast<unsigned int>(indices.size()));
+        return false;
+    }
 
     const size_t total_bits = indices.size() * 11;
     const size_t entropy_bits = total_bits * 32 / 33;
@@ -156,6 +166,7 @@ bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned ch
         const bool actual = (indices[(entropy_bits + i) / 11] >> (10 - ((entropy_bits + i) % 11))) & 1;
         const bool expected = (hash[0] >> (7 - i)) & 1;
         if (actual != expected) {
+            LogPrintf("BIP39: mnemonic checksum mismatch at checksum bit %u\\n", static_cast<unsigned int>(i));
             memory_cleanse(hash, sizeof(hash));
             memory_cleanse(candidate.data(), candidate.size());
             return false;
