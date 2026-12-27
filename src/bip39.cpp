@@ -132,7 +132,7 @@ bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned ch
 {
     CleanString normalized;
     if (!NormalizeNFKD(mnemonic, normalized)) {
-        LogPrintf("BIP39: mnemonic NFKD normalization failed\\n");
+        LogPrintf("BIP39: mnemonic NFKD normalization failed\n");
         return false;
     }
     std::istringstream stream(normalized.value);
@@ -141,13 +141,13 @@ bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned ch
     while (stream >> word) {
         uint16_t index;
         if (!FindWord(word, index)) {
-            LogPrintf("BIP39: mnemonic contains an unknown word at position %u\\n", static_cast<unsigned int>(indices.size() + 1));
+            LogPrintf("BIP39: mnemonic contains an unknown word at position %u\n", static_cast<unsigned int>(indices.size() + 1));
             return false;
         }
         indices.push_back(index);
     }
     if (!IsValidWordCount(indices.size())) {
-        LogPrintf("BIP39: invalid mnemonic word count: %u\\n", static_cast<unsigned int>(indices.size()));
+        LogPrintf("BIP39: invalid mnemonic word count: %u\n", static_cast<unsigned int>(indices.size()));
         return false;
     }
 
@@ -166,7 +166,7 @@ bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned ch
         const bool actual = (indices[(entropy_bits + i) / 11] >> (10 - ((entropy_bits + i) % 11))) & 1;
         const bool expected = (hash[0] >> (7 - i)) & 1;
         if (actual != expected) {
-            LogPrintf("BIP39: mnemonic checksum mismatch at checksum bit %u\\n", static_cast<unsigned int>(i));
+            LogPrintf("BIP39: mnemonic checksum mismatch at checksum bit %u\n", static_cast<unsigned int>(i));
             memory_cleanse(hash, sizeof(hash));
             memory_cleanse(candidate.data(), candidate.size());
             return false;
