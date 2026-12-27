@@ -96,9 +96,14 @@ jobs:
           set -euo pipefail
           ./autogen.sh
           ./configure \
-            --prefix="$PWD/depends/x86_64-pc-linux-gnu" \
-            --disable-tests
+            --prefix="$PWD/depends/x86_64-pc-linux-gnu"
           make -j1
+
+      - name: Run BIP39 unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./src/test/test_australiacash --run_test=bip39_tests --log_level=test_suite
 
       - name: Package Linux binaries
         shell: bash
