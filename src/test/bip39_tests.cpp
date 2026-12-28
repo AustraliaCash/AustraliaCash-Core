@@ -34,6 +34,26 @@ BOOST_AUTO_TEST_CASE(bip39_english_zero_entropy_vector)
     BOOST_CHECK_EQUAL(HexStr(seed), "c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04");
 }
 
+
+BOOST_AUTO_TEST_CASE(bip39_nonzero_entropy_roundtrip)
+{
+    // Regression vector captured from the Windows failure: it is a valid
+    // BIP39 phrase and must decode to the original 128-bit entropy.
+    const std::vector<unsigned char> entropy{
+        0xf4, 0x16, 0x20, 0x8e, 0x8f, 0x1d, 0x85, 0xcb,
+        0x1a, 0xdf, 0xb5, 0x21, 0x8e, 0xc1, 0x40, 0x22
+    };
+    const std::string expected = "village rain casual bullet success tortoise hidden wall canoe invite exotic easy";
+
+    std::string mnemonic;
+    BOOST_REQUIRE(BIP39EntropyToMnemonic(entropy, mnemonic));
+    BOOST_CHECK_EQUAL(mnemonic, expected);
+
+    std::vector<unsigned char> decoded;
+    BOOST_REQUIRE(BIP39MnemonicToEntropy(expected, decoded));
+    BOOST_CHECK_EQUAL(HexStr(decoded), HexStr(entropy));
+}
+
 BOOST_AUTO_TEST_CASE(bip39_nfkd_passphrase_equivalence)
 {
     const std::string mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
