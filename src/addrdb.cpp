@@ -120,6 +120,18 @@ void DeserializeFileDB(const fs::path& path, Data&& data)
     }
     DeserializeDB(filein, data);
 }
+
+/** Preserve an unusable peers.dat without overwriting an earlier backup. */
+bool BackupPeersFile(const fs::path& path, fs::path& backup_path)
+{
+    backup_path = path;
+    backup_path += ".bak";
+    for (unsigned int suffix{1}; fs::exists(backup_path); ++suffix) {
+        backup_path = path;
+        backup_path += strprintf(".bak.%u", suffix);
+    }
+    return RenameOver(path, backup_path);
+}
 } // namespace
 
 CBanDB::CBanDB(fs::path ban_list_path)
@@ -198,16 +210,32 @@ util::Result<std::unique_ptr<AddrMan>> LoadAddrman(const NetGroupManager& netgro
         LogPrintf("Creating peers.dat because the file was not found (%s)\n", fs::quoted(fs::PathToString(path_addr)));
         DumpPeerAddresses(args, *addrman);
     } catch (const InvalidAddrManVersionError&) {
-        if (!RenameOver(path_addr, (fs::path)path_addr + ".bak")) {
-            return util::Error{strprintf(_("Failed to rename invalid peers.dat file. Please move or delete it and try again."))};
+        fs::path backup_path;
+        if (!BackupPeersFile(path_addr, backup_path)) {
+            return util::Error{strprintf(_("Failed to back up invalid peers.dat file. Please move or delete it and try again."))};
         }
         // Addrman can be in an inconsistent state after failure, reset it
         addrman = std::make_unique<AddrMan>(netgroupman, /*deterministic=*/false, /*consistency_check_ratio=*/check_addrman);
-        LogPrintf("Creating new peers.dat because the file version was not compatible (%s). Original backed up to peers.dat.bak\n", fs::quoted(fs::PathToString(path_addr)));
-        DumpPeerAddresses(args, *addrman);
+        LogPrintf("Creating new peers.dat because the file version was not compatible (%s). Original backed up to %s\n", fs::quoted(fs::PathToString(path_addr)), fs::quoted(fs::PathToString(backup_path)));
+        if (!DumpPeerAddresses(args, *addrman)) {
+            return util::Error{_("Failed to create a new peers.dat file.")};
+        }
     } catch (const std::exception& e) {
-        return util::Error{strprintf(_("Invalid or corrupt peers.dat (%s). If you believe this is a bug, please report it to %s. As a workaround, you can move the file (%s) out of the way (rename, move, or delete) to have a new one created on the next start."),
-                                     e.what(), PACKAGE_BUGREPORT, fs::quoted(fs::PathToString(path_addr)))};
+        // peers.dat is a disposable peer-address cache. Older releases may use
+        // an incompatible serialization format, so preserve the file and
+        // rebuild the cache rather than preventing the node from starting.
+        fs::path backup_path;
+        if (!BackupPeersFile(path_addr, backup_path)) {
+            return util::Error{strprintf(_("Failed to back up invalid peers.dat file. Please move or delete it and try again."))};
+        }
+
+        // Addrman can be in an inconsistent state after a failed deserialization.
+        addrman = std::make_unique<AddrMan>(netgroupman, /*deterministic=*/false, /*consistency_check_ratio=*/check_addrman);
+        LogPrintf("Creating new peers.dat because the existing file could not be loaded (%s). Original backed up to %s\n",
+                  e.what(), fs::quoted(fs::PathToString(backup_path)));
+        if (!DumpPeerAddresses(args, *addrman)) {
+            return util::Error{_("Failed to create a new peers.dat file.")};
+        }
     }
     return {std::move(addrman)}; // std::move should be unnecessary but is temporarily needed to work around clang bug
                                  // (https://github.com/bitcoin/bitcoin/pull/25977#issuecomment-1561270092)

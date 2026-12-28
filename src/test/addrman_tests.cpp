@@ -17,6 +17,7 @@
 
 #include <boost/test/unit_test.hpp>
 
+#include <fstream>
 #include <optional>
 #include <string>
 
@@ -1022,6 +1023,33 @@ static auto MakeCorruptPeersDat()
     s << CAddress::V1_DISK(info);
 
     return s;
+}
+
+BOOST_AUTO_TEST_CASE(load_addrman_incompatible_file_recovery)
+{
+    const fs::path peers_path{m_node.args->GetDataDirNet() / "peers.dat"};
+    const fs::path backup_path{(fs::path)peers_path + ".bak"};
+
+    fs::remove(peers_path);
+    fs::remove(backup_path);
+
+    // Simulate a peers.dat written in an incompatible legacy format.
+    {
+        std::ofstream peers_file{peers_path, std::ios::binary};
+        BOOST_REQUIRE(peers_file.is_open());
+        peers_file << "legacy peers.dat contents";
+    }
+
+    auto loaded{LoadAddrman(EMPTY_NETGROUPMAN, *m_node.args)};
+    BOOST_REQUIRE_MESSAGE(loaded.has_value(), "LoadAddrman failed to recover incompatible peers.dat");
+    BOOST_CHECK(fs::exists(backup_path));
+    BOOST_CHECK(fs::exists(peers_path));
+    BOOST_CHECK(fs::file_size(peers_path) > 0);
+
+    // The newly written database must be readable on the next startup.
+    auto reloaded{LoadAddrman(EMPTY_NETGROUPMAN, *m_node.args)};
+    BOOST_REQUIRE_MESSAGE(reloaded.has_value(), "LoadAddrman failed to reload the replacement peers.dat");
+    BOOST_CHECK_EQUAL(reloaded.value()->Size(), 0U);
 }
 
 BOOST_AUTO_TEST_CASE(load_addrman_corrupted)
