@@ -1041,14 +1041,14 @@ BOOST_AUTO_TEST_CASE(load_addrman_incompatible_file_recovery)
     }
 
     auto loaded{LoadAddrman(EMPTY_NETGROUPMAN, *m_node.args)};
-    BOOST_REQUIRE_MESSAGE(loaded.has_value(), util::ErrorString(loaded));
+    BOOST_REQUIRE_MESSAGE(loaded.has_value(), "LoadAddrman failed to recover incompatible peers.dat");
     BOOST_CHECK(fs::exists(backup_path));
     BOOST_CHECK(fs::exists(peers_path));
     BOOST_CHECK(fs::file_size(peers_path) > 0);
 
     // The newly written database must be readable on the next startup.
     auto reloaded{LoadAddrman(EMPTY_NETGROUPMAN, *m_node.args)};
-    BOOST_REQUIRE_MESSAGE(reloaded.has_value(), util::ErrorString(reloaded));
+    BOOST_REQUIRE_MESSAGE(reloaded.has_value(), "LoadAddrman failed to reload the replacement peers.dat");
     BOOST_CHECK_EQUAL(reloaded.value()->Size(), 0U);
 }
 
