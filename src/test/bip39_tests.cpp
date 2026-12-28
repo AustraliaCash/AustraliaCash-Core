@@ -5,6 +5,7 @@
 #include <boost/test/unit_test.hpp>
 
 #include <bip39.h>
+#include <crypto/sha256.h>
 #include <random.h>
 #include <util/strencodings.h>
 
@@ -34,6 +35,21 @@ BOOST_AUTO_TEST_CASE(bip39_english_zero_entropy_vector)
     BOOST_CHECK_EQUAL(HexStr(seed), "c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04");
 }
 
+
+BOOST_AUTO_TEST_CASE(bip39_nonzero_entropy_sha256_vector)
+{
+    // Independently verified with the standard SHA256 implementation:
+    // SHA256(f416208e8f1d85cb1adfb5218ec14022) =
+    // ee ff 86 a0 d8 96 9f 8f 12 40 0b c9 7b 36 98 95
+    // 98 d2 e5 63 9a ba b6 d5 39 8a 8f 27 5f ca 9c 29
+    const std::vector<unsigned char> entropy{
+        0xf4, 0x16, 0x20, 0x8e, 0x8f, 0x1d, 0x85, 0xcb,
+        0x1a, 0xdf, 0xb5, 0x21, 0x8e, 0xc1, 0x40, 0x22
+    };
+    unsigned char hash[CSHA256::OUTPUT_SIZE];
+    CSHA256().Write(entropy.data(), entropy.size()).Finalize(hash);
+    BOOST_CHECK_EQUAL(HexStr(hash), "eeff86a0d8969f8f12400bc97b36989598d2e5639abab6d5398a8f275fca9c29");
+}
 
 BOOST_AUTO_TEST_CASE(bip39_nonzero_entropy_roundtrip)
 {
