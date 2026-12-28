@@ -66,11 +66,16 @@ bool IsValidWordCount(size_t count)
 
 bool FindWord(const std::string& word, uint16_t& index)
 {
-    const auto it = std::lower_bound(std::begin(BIP39_ENGLISH_WORDS), std::end(BIP39_ENGLISH_WORDS), word,
-        [](const char* lhs, const std::string& rhs) { return std::strcmp(lhs, rhs.c_str()) < 0; });
-    if (it == std::end(BIP39_ENGLISH_WORDS) || word != *it) return false;
-    index = static_cast<uint16_t>(it - std::begin(BIP39_ENGLISH_WORDS));
-    return true;
+    // Use exact sequential lookup rather than lower_bound. This list is small
+    // (2048 entries), and the direct comparison avoids platform-specific
+    // ordering/comparator differences when validating recovery phrases.
+    for (size_t i = 0; i < WORD_COUNT; ++i) {
+        if (word == BIP39_ENGLISH_WORDS[i]) {
+            index = static_cast<uint16_t>(i);
+            return true;
+        }
+    }
+    return false;
 }
 
 void HashEntropy(const std::vector<unsigned char>& entropy, unsigned char hash[CSHA256::OUTPUT_SIZE])
