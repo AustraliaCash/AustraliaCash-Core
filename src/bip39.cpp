@@ -10,11 +10,13 @@
 #include <support/allocators/secure.h>
 #include <support/cleanse.h>
 #include <logging.h>
+#include <util/strencodings.h>
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <cstring>
+#include <cstdio>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -171,14 +173,13 @@ bool BIP39MnemonicToEntropy(const std::string& mnemonic, std::vector<unsigned ch
         const bool actual = (indices[(entropy_bits + i) / 11] >> (10 - ((entropy_bits + i) % 11))) & 1;
         const bool expected = (hash[0] >> (7 - i)) & 1;
         if (actual != expected) {
-            LogPrintf(
-                "BIP39: mnemonic checksum mismatch at bit %u (actual=%u expected=%u hash0=%02x entropy_first=%02x entropy_last=%02x last_word_index=%u)\n",
+            std::fprintf(stderr,
+                "BIP39 DEBUG: checksum mismatch bit=%u actual=%u expected=%u entropy=%s hash=%s last_index=%u\\n",
                 static_cast<unsigned int>(i),
                 static_cast<unsigned int>(actual),
                 static_cast<unsigned int>(expected),
-                static_cast<unsigned int>(hash[0]),
-                static_cast<unsigned int>(candidate.front()),
-                static_cast<unsigned int>(candidate.back()),
+                HexStr(candidate).c_str(),
+                HexStr(hash).c_str(),
                 static_cast<unsigned int>(indices.back()));
             memory_cleanse(hash, sizeof(hash));
             memory_cleanse(candidate.data(), candidate.size());
