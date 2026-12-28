@@ -13,7 +13,7 @@ public class BitcoinQtActivity extends QtActivity
     @Override
     public void onCreate(Bundle savedInstanceState)
     {
-        final File bitcoinDir = new File(getFilesDir().getAbsolutePath() + "/.aus");
+        final File bitcoinDir = new File(getFilesDir().getAbsolutePath() + "/.australiacash");
         if (!bitcoinDir.exists()) {
             bitcoinDir.mkdir();
         }

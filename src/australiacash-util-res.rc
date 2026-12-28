@@ -15,13 +15,13 @@ BEGIN
         BLOCK "040904E4" // U.S. English - multilingual (hex)
         BEGIN
             VALUE "CompanyName",        "AustraliaCash"
-            VALUE "FileDescription",    "aus-wallet (CLI tool for " PACKAGE_NAME " wallets)"
+            VALUE "FileDescription",    "australiacash-util (CLI AustraliaCash utility)"
             VALUE "FileVersion",        PACKAGE_VERSION
-            VALUE "InternalName",       "aus-wallet"
+            VALUE "InternalName",       "australiacash-util"
             VALUE "LegalCopyright",     COPYRIGHT_STR
             VALUE "LegalTrademarks1",   "Distributed under the MIT software license, see the accompanying file COPYING or http://www.opensource.org/licenses/mit-license.php."
-            VALUE "OriginalFilename",   "aus-wallet.exe"
-            VALUE "ProductName",        "aus-wallet"
+            VALUE "OriginalFilename",   "australiacash-util.exe"
+            VALUE "ProductName",        "australiacash-util"
             VALUE "ProductVersion",     PACKAGE_VERSION
         END
     END

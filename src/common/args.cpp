@@ -36,7 +36,7 @@
 #include <utility>
 #include <variant>
 
-const char * const AUSTRALIACASH_CONF_FILENAME = "aus.conf";
+const char * const AUSTRALIACASH_CONF_FILENAME = "australiacash.conf";
 const char * const AUSTRALIACASH_SETTINGS_FILENAME = "settings.json";
 
 ArgsManager gArgs;
@@ -687,10 +687,10 @@ fs::path GetDefaultDataDir()
 {
     // Windows: C:\Users\Username\AppData\Roaming\Aus
     // macOS: ~/Library/Application Support/Aus
-    // Unix-like: ~/.aus
+    // Unix-like: ~/.australiacash
 #ifdef WIN32
     // Windows
-    return GetSpecialFolderPath(CSIDL_APPDATA) / "Aus";
+    return GetSpecialFolderPath(CSIDL_APPDATA) / "AustraliaCash";
 #else
     fs::path pathRet;
     char* pszHome = getenv("HOME");
@@ -700,10 +700,10 @@ fs::path GetDefaultDataDir()
         pathRet = fs::path(pszHome);
 #ifdef MAC_OSX
     // macOS
-    return pathRet / "Library/Application Support/Aus";
+    return pathRet / "Library/Application Support/AustraliaCash";
 #else
     // Unix-like
-    return pathRet / ".aus";
+    return pathRet / ".australiacash";
 #endif
 #endif
 }

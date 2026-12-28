@@ -114,16 +114,16 @@ int trace_replaced(struct pt_regs *ctx) {
 """
 
 
-def main(ausd_path):
-    ausd_with_usdts = USDT(path=str(ausd_path))
+def main(australiacashd_path):
+    australiacashd_with_usdts = USDT(path=str(australiacashd_path))
 
     # attaching the trace functions defined in the BPF program
     # to the tracepoints
-    ausd_with_usdts.enable_probe(probe="mempool:added", fn_name="trace_added")
-    ausd_with_usdts.enable_probe(probe="mempool:removed", fn_name="trace_removed")
-    ausd_with_usdts.enable_probe(probe="mempool:replaced", fn_name="trace_replaced")
-    ausd_with_usdts.enable_probe(probe="mempool:rejected", fn_name="trace_rejected")
-    bpf = BPF(text=PROGRAM, usdt_contexts=[ausd_with_usdts])
+    australiacashd_with_usdts.enable_probe(probe="mempool:added", fn_name="trace_added")
+    australiacashd_with_usdts.enable_probe(probe="mempool:removed", fn_name="trace_removed")
+    australiacashd_with_usdts.enable_probe(probe="mempool:replaced", fn_name="trace_replaced")
+    australiacashd_with_usdts.enable_probe(probe="mempool:rejected", fn_name="trace_rejected")
+    bpf = BPF(text=PROGRAM, usdt_contexts=[australiacashd_with_usdts])
 
     events = []
 
@@ -365,7 +365,7 @@ class Dashboard:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("USAGE: ", sys.argv[0], "path/to/ausd")
+        print("USAGE: ", sys.argv[0], "path/to/australiacashd")
         exit(1)
 
     path = sys.argv[1]
