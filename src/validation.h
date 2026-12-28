@@ -83,7 +83,7 @@ static constexpr int DEFAULT_CHECKLEVEL{3};
 // Setting the target to >= 550 MiB will make it likely we can respect the target.
 static const uint64_t MIN_DISK_SPACE_FOR_BLOCK_FILES = 550 * 1024 * 1024;
 
-static const uint64_t DEFAULT_MAX_REORG_LENGTH = 100;
+static const uint64_t DEFAULT_MAX_REORG_LENGTH = 50;
 
 /** Current sync state passed to tip changed callbacks. */
 enum class SynchronizationState {
