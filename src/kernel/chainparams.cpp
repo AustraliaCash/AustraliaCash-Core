@@ -117,26 +117,26 @@ public:
         consensus.CSVHeight = 48384;
         consensus.SegwitHeight = 48384; // segwit activation height
         consensus.MinBIP9WarningHeight = 56448; // segwit activation height + miner confirmation window
-        consensus.nNewPowDiffHeight = 919998;
+        consensus.nNewPowDiffHeight = 719998;
         consensus.powLimit = uint256S("00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"); //0x00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
         consensus.nPowAveragingWindow = 17;
         assert(maxUint/UintToArith256(consensus.powLimit) >= consensus.nPowAveragingWindow);
-        consensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60; // 4 hours
-        consensus.nPowTargetSpacing = 2.5 * 60; // 1 min
-        consensus.nLegacyBlocksBefore = 920000;
+        consensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60; // 12 hours
+        consensus.nPowTargetSpacing = 2.5 * 60; // 2.5 min
+        consensus.nLegacyBlocksBefore = 720000;
         consensus.fPowAllowMinDifficultyBlocks = false;
         consensus.fPowNoRetargeting = false;
         consensus.fStrictChainId = true;
         consensus.nAuxpowChainId = 1986;
         assert(consensus.nAuxpowChainId == CPureBlockHeader::CHAINID);
-        consensus.nAuxpowStartHeight = 920000;
+        consensus.nAuxpowStartHeight = 720000;
         consensus.nBlockAfterAuxpowRewardThreshold = 1000;
         consensus.nPowAllowMinDifficultyBlocksAfterHeight = std::nullopt;
         consensus.nPostBlossomPowTargetSpacing = Consensus::POW_TARGET_SPACING;
 
         consensus.nPowMaxAdjustDown = 32; // 32% adjustment down
         consensus.nPowMaxAdjustUp = 16; // 16% adjustment up
-        
+
         consensus.nRuleChangeActivationThreshold = 6048; // 95% of 10,080
         consensus.nMinerConfirmationWindow = 8064; // 60 * 24 * 7 = 10,080 blocks, or one week
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
@@ -146,9 +146,9 @@ public:
 
         // Deployment of Taproot (BIPs 340-342)
         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
-        consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE; // 2024-06-15 00:00:00
+        consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = 1798725600;
         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT; // 2024-12-25 18:00:00
-        consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 655000;
 
         consensus.nMinimumChainWork = uint256S("000000000000000000000000000000000000000000000000037ca543d83432af");
         consensus.defaultAssumeValid = uint256S("0x1b340cd2dd8990b4e8c1c686038cb4d882cd6a71991bb0a0381027af7851e892"); // 40000
@@ -189,7 +189,7 @@ public:
         bech32_hrp = "aus";
 
         vSeeds.emplace_back("australiacash.org");
-        vSeeds.emplace_back("recovery.australiacash.org");
+        vSeeds.emplace_back("139.84.198.41");
         vSeeds.emplace_back("139.59.241.121");
         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_main), std::end(chainparams_seed_main));
 
@@ -227,9 +227,9 @@ public:
         };
 
         chainTxData = ChainTxData{
-            .nTime    = 1791133106,
-            .nTxCount = 1266819,
-            .dTxRate  = 0.04020786024531231,
+            .nTime    = 1797925288,
+            .nTxCount = 847101,
+            .dTxRate  = 0.00084123204531231,
         };
     }
 };
@@ -312,7 +312,7 @@ public:
 
         bech32_hrp = "taus";
 
-        vSeeds.emplace_back("australiacash.org");
+        vSeeds.emplace_back("139.84.198.41");
         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_test), std::end(chainparams_seed_test));
 
         fDefaultConsistencyChecks = false;

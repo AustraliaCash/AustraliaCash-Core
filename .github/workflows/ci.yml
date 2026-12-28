@@ -16,11 +16,10 @@ on:
     branches:
       - main
       - dev
-      - dev2
 
 jobs:
   semgrep-ci:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     permissions:
       contents: read
 
@@ -121,14 +120,14 @@ jobs:
 
           test "$(find dist/linux-x86_64 -type f | wc -l)" -gt 0
 
-          tar -czf AUSTRALIACASH-AUX-DEV-linux-x86_64.tar.gz \
+          tar -czf auscash-linux-x86_64.tar.gz \
             -C dist/linux-x86_64 .
 
       - name: Upload Linux binaries
         uses: actions/upload-artifact@v4
         with:
-          name: AUSTRALIACASH-AUX-DEV-Linux-x86_64
-          path: AUSTRALIACASH-AUX-DEV-linux-x86_64.tar.gz
+          name: auscash-Linux-x86_64
+          path: auscash-linux-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 30
 
@@ -204,12 +203,12 @@ jobs:
           test "$(find dist/windows-x86_64 -type f | wc -l)" -gt 0
 
           cd dist
-          zip -r ../AUSTRALIACASH-AUX-DEV-windows-x86_64.zip windows-x86_64
+          zip -r ../auscash-windows-x86_64.zip windows-x86_64
 
       - name: Upload Windows binaries
         uses: actions/upload-artifact@v4
         with:
-          name: AUSTRALIACASH-AUX-DEV-Windows-x86_64
-          path: AUSTRALIACASH-AUX-DEV-windows-x86_64.zip
+          name: auscash-Windows-x86_64
+          path: auscash-windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
