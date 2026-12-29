@@ -19,7 +19,11 @@
 #include <QAbstractItemDelegate>
 #include <QApplication>
 #include <QDateTime>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QPainter>
+#include <QVBoxLayout>
 #include <QStatusTipEvent>
 
 #include <algorithm>
@@ -144,6 +148,53 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     txdelegate(new TxViewDelegate(platformStyle, this))
 {
     ui->setupUi(this);
+
+    // Branded header for the AustraliaCash dashboard. All controls remain native Qt Widgets.
+    auto *brandHeader = new QFrame(this);
+    brandHeader->setObjectName(QStringLiteral("ausBrandHeader"));
+    brandHeader->setMinimumHeight(82);
+    auto *brandLayout = new QHBoxLayout(brandHeader);
+    brandLayout->setContentsMargins(22, 12, 22, 12);
+    brandLayout->setSpacing(14);
+
+    auto *brandName = new QLabel(tr("AUSTRALIA<span style='color:#e7b43d'>CASH</span>"), brandHeader);
+    brandName->setObjectName(QStringLiteral("ausBrandName"));
+    brandName->setTextFormat(Qt::RichText);
+    auto *brandTicker = new QLabel(tr("AUS"), brandHeader);
+    brandTicker->setObjectName(QStringLiteral("ausBrandTicker"));
+    auto *brandSpacer = new QWidget(brandHeader);
+    brandSpacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto *brandCaption = new QLabel(tr("CORE WALLET"), brandHeader);
+    brandCaption->setObjectName(QStringLiteral("ausBrandCaption"));
+
+    auto *brandText = new QVBoxLayout();
+    brandText->setContentsMargins(0, 0, 0, 0);
+    brandText->setSpacing(0);
+    brandText->addWidget(brandName);
+    brandText->addWidget(brandTicker);
+    brandLayout->addLayout(brandText);
+    brandLayout->addWidget(brandSpacer);
+    brandLayout->addWidget(brandCaption);
+    ui->topLayout->insertWidget(1, brandHeader);
+
+    setStyleSheet(QStringLiteral(
+        "QWidget#OverviewPage { background: #0b1929; color: #edf2f8; }"
+        "QFrame#ausBrandHeader { background: #10243a; border: 1px solid #344b63; border-radius: 10px; }"
+        "QLabel#ausBrandName { color: #f4f6fa; font-size: 23px; font-weight: 700; letter-spacing: 1px; }"
+        "QLabel#ausBrandTicker { color: #e7b43d; font-size: 16px; font-weight: 700; }"
+        "QLabel#ausBrandCaption { color: #b7c5d5; font-size: 12px; font-weight: 700; letter-spacing: 2px; }"
+        "QFrame#frame, QFrame#frame_2 { background: #13263b; border: 1px solid #30465e; border-radius: 9px; }"
+        "QLabel { color: #edf2f8; }"
+        "QLabel[objectName^='labelBalance'], QLabel#labelUnconfirmed, QLabel#labelImmature, "
+        "QLabel#labelTotal, QLabel#labelWatchAvailable, QLabel#labelWatchPending, QLabel#labelWatchTotal "
+        "{ color: #ffffff; font-weight: 700; }"
+        "QPushButton { background: #1b3854; color: #edf2f8; border: 1px solid #3a536d; "
+        "border-radius: 5px; padding: 6px 10px; }"
+        "QPushButton:hover { background: #25496b; }"
+        "QListView { background: #102238; alternate-background-color: #142a41; color: #edf2f8; "
+        "border: 1px solid #30465e; border-radius: 6px; selection-background-color: #25496b; }"
+        "QFrame[frameShape='4'] { color: #30465e; }"
+    ));
 
     // use a SingleColorIcon for the "out of sync warning" icon
     QIcon icon = m_platform_style->SingleColorIcon(QStringLiteral(":/icons/warning"));
