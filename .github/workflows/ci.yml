@@ -226,3 +226,73 @@ jobs:
           path: auscash-windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
+
+  build-macos:
+    name: Build macOS x86_64
+    runs-on: macos-14
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          clean: true
+
+      - name: Build macOS dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          make -C depends HOST=x86_64-apple-darwin -j2
+
+      - name: Configure and build macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ./autogen.sh
+
+          HOST=x86_64-apple-darwin
+
+          CONFIG_SITE="$PWD/depends/$HOST/share/config.site" \
+          ./configure \
+            --prefix="$PWD/depends/$HOST"
+
+          make -j2
+
+      - name: Run BIP39 unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./src/test/test_australiacash --run_test=bip39_tests --log_level=test_suite
+
+      - name: Package macOS binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p dist/macos-x86_64
+
+          for f in \
+            src/australiacashd \
+            src/australiacash-cli \
+            src/australiacash-tx \
+            src/qt/australiacash-qt
+          do
+            if [ -f "$f" ]; then
+              cp "$f" dist/macos-x86_64/
+            fi
+          done
+
+          test "$(find dist/macos-x86_64 -type f | wc -l)" -gt 0
+
+          tar -czf auscash-macos-x86_64.tar.gz \
+            -C dist/macos-x86_64 .
+
+      - name: Upload macOS binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: auscash-macOS-x86_64
+          path: auscash-macos-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
