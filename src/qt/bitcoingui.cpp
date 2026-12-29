@@ -103,6 +103,27 @@ BitcoinGUI::BitcoinGUI(interfaces::Node& node, const PlatformStyle *_platformSty
     setWindowIcon(m_network_style->getTrayAndWindowIcon());
     updateWindowTitle();
 
+    // AustraliaCash desktop theme: native Qt Widgets, with no embedded browser or web UI.
+    setStyleSheet(QStringLiteral(
+        "QMainWindow, QWidget { background-color: #0b1929; color: #edf2f8; }"
+        "QMenuBar { background: #101f31; color: #edf2f8; border-bottom: 1px solid #263b52; padding: 5px; }"
+        "QMenuBar::item { background: transparent; padding: 6px 12px; }"
+        "QMenuBar::item:selected, QMenu::item:selected { background: #1c3855; color: #ffffff; }"
+        "QMenu { background: #13243a; color: #edf2f8; border: 1px solid #344b63; }"
+        "QMenu::item { padding: 7px 28px 7px 22px; }"
+        "QToolBar { background: #0e1c2c; border: none; border-right: 1px solid #263b52; spacing: 7px; padding: 14px 8px; }"
+        "QToolButton { color: #dce5ef; background: transparent; border: none; border-left: 4px solid transparent; "
+        "text-align: left; padding: 12px 14px; min-width: 145px; }"
+        "QToolButton:hover { background: #172d45; border-radius: 5px; }"
+        "QToolButton:checked { background: #1c3d60; color: #ffffff; border-left: 4px solid #e7b43d; border-radius: 5px; }"
+        "QStatusBar { background: #101f31; color: #c5d1df; border-top: 1px solid #263b52; }"
+        "QStatusBar::item { border: none; }"
+        "QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox { background: #14283e; color: #edf2f8; "
+        "border: 1px solid #344b63; border-radius: 4px; padding: 5px; }"
+        "QScrollBar:vertical { background: #0e1c2c; width: 12px; margin: 0; }"
+        "QScrollBar::handle:vertical { background: #344b63; min-height: 24px; border-radius: 5px; }"
+    ));
+
     rpcConsole = new RPCConsole(node, _platformStyle, nullptr);
     helpMessageDialog = new HelpMessageDialog(this, false);
 #ifdef ENABLE_WALLET
@@ -567,10 +588,16 @@ void BitcoinGUI::createToolBars()
 {
     if(walletFrame)
     {
-        QToolBar *toolbar = addToolBar(tr("Tabs toolbar"));
+        QToolBar *toolbar = addToolBar(Qt::LeftToolBarArea, tr("Wallet navigation"));
         appToolBar = toolbar;
+        toolbar->setObjectName(QStringLiteral("walletNavigation"));
         toolbar->setMovable(false);
+        toolbar->setFloatable(false);
+        toolbar->setOrientation(Qt::Vertical);
+        toolbar->setIconSize(QSize(26, 26));
         toolbar->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        toolbar->setMinimumWidth(190);
+        toolbar->setMaximumWidth(210);
         toolbar->addAction(overviewAction);
         toolbar->addAction(sendCoinsAction);
         toolbar->addAction(receiveCoinsAction);
